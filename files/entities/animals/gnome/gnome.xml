@@ -1,4 +1,4 @@
-<Entity name="$animal_souls_gnome" tags="souls_gnome,enemy,mortal,hittable,destruction_target,glue_NOT,polymorphable_NOT">
+<Entity name="$animal_souls_gnome" tags="souls_gnome,enemy,mortal,hittable,homing_target,destruction_target,glue_NOT,polymorphable_NOT">
 
     <_Transform 
 		rotation="0" 
@@ -32,11 +32,11 @@
         ragdoll_offset_y="-6"
 		blood_sprite_directional=""
 		blood_sprite_large=""
-		materials_that_damage="souls_soulaway" 
-		materials_how_much_damage="2"
+		materials_that_damage="souls_soulaway,acid,lava,souls_soulless_blood" 
+		materials_how_much_damage="1,0.0005,0.0008,0.001"
         ><damage_multipliers
 			melee="0.0"
-			projectile="0.1"
+			projectile="0.2"
 			explosion="0.0"
 			electricity="0.1"
 			fire="0.1"
@@ -57,6 +57,15 @@
 
     <!-- behaviour -->
 
+    <!-- what do you even do -->
+    <CharacterDataComponent
+        collision_aabb_min_x="-2.0" 
+		collision_aabb_max_x="2.0" 
+		collision_aabb_min_y="-6" 
+		collision_aabb_max_y="0" 
+		mass="0.8"
+    ></CharacterDataComponent>
+
     <GenomeDataComponent 
 		herd_id="souls_void"
 		food_chain_rank="0"
@@ -65,7 +74,7 @@
     <VariableStorageComponent
         _tags="souls_force_soul_type"
         name="souls_force_soul_type"
-        value_string="slimes"
+        value_string="random"
     ></VariableStorageComponent>
 
     <VariableStorageComponent

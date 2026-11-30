@@ -54,11 +54,11 @@ local souls_to_add = {
         name = "Fly",
         xml = "fly.xml",
     },
-    {
+    --[[{
         path = "mods/souls/files/biome/gate/gate.xml",
         name = "Void Gate (rework)",
         xml = "gate.xml",
-    },
+    },]]
     {
         path = "data/entities/animals/souls_gnome.xml",
         name = "Gnome",

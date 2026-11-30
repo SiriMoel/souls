@@ -218,7 +218,13 @@ function GetEntitySoulType(entity)
     local herd
     local comp_force = EntityGetFirstComponentIncludingDisabled(entity, "VariableStorageComponent", "souls_force_soul_type")
     if comp_force ~= nil then
-        soul = ComponentGetValue2(comp_force, "value_string")
+        local soul_ = ComponentGetValue2(comp_force, "value_string")
+        if soul_ == "random" then
+            local soul_types = GetSoulTypes()
+            soul = soul_types[Random(1, #soul_types - 2)]
+        else
+            soul = soul_
+        end
     else
         local comp = EntityGetFirstComponentIncludingDisabled(entity, "GenomeDataComponent")
         if comp ~= nil then

@@ -73,10 +73,14 @@ end
 
 if target == -1 then
     local gnomes = EntityGetInRadiusWithTag(x, y, 160, "souls_gnome") or {}
-    if #gnomes >= 3 then
+    if #gnomes >= 5 then
         local targets = EntityGetInRadiusWithTag(x, y, 220, "player_unit") or {}
         if #targets > 0 then
-            target = targets[1]
+            local t = targets[1]
+            local t_x, t_y = EntityGetTransform(t)
+            if not RaytraceSurfaces(x, y - 2, t_x, t_y - 4) then
+                target = t
+            end
         end
     elseif EntityHasTag(target, "player_unit") then
         target = -1
@@ -89,6 +93,13 @@ if math.abs(vel_y) >= 20 and math.abs(vel_x) >= 10 then
     r = r + diff * 0.02
 else
     r = r - r * 0.02
+end
+
+if RaytraceSurfaces(x, y, x, y - 3) then
+    local found_x, found_y = FindFreePositionForBody(x, y, vel_x, vel_y, 3)
+    x = found_x
+    y = found_y
+    --target = -1
 end
 
 EntitySetTransform(this, x, y, r, scale_x, scale_y)

@@ -30,7 +30,7 @@ local max_speed = 2.5
 local speed_inc = 0.02
 
 local gnomes = EntityGetInRadiusWithTag(x, y, 120, "souls_gnome") or {}
-max_speed = math.max(max_speed - 0.4 * #gnomes, min_speed)
+max_speed = math.max(max_speed - 0.35 * #gnomes, min_speed * 0.5)
 
 local stop_dist = 10
 

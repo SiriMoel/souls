@@ -21,7 +21,7 @@ if frame_now >= frame_ate + 30 then
     end
 
     local gnomes = EntityGetInRadiusWithTag(x, y, 160, "souls_gnome") or {}
-    if #gnomes >= 3 then
+    if #gnomes >= 5 then
         local targets2 = EntityGetInRadiusWithTag(x, y, 9, "player_unit") or {}
         if #targets2 > 0 then
             local player = targets2[1]

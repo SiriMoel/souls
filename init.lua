@@ -90,9 +90,9 @@ if ModSettingGet("souls.enable_enemies") == true then
                 ModLuaFileAppend("data/scripts/biomes/wizardcave.lua", "mods/souls/files/scripts/enemies/puppet_master_wizardcave.lua")
             end,
             func_enabled = function() 
-                local prob_mult = tonumber(ModSettingGet("souls.enemy_puppet_master"))
-                if prob_mult > 0 then return true end
-                return false
+                --local prob_mult = tonumber(ModSettingGet("souls.enemy_puppet_master"))
+                --if prob_mult > 0 then return true end
+                return true
             end,
         },
         {
@@ -101,9 +101,9 @@ if ModSettingGet("souls.enable_enemies") == true then
                 ModLuaFileAppend("data/scripts/biomes/the_end.lua", "mods/souls/files/scripts/enemies/soul_angry_the_end.lua")
             end,
             func_enabled = function() 
-                local prob_mult = tonumber(ModSettingGet("souls.enemy_soul_angry"))
-                if prob_mult > 0 then return true end
-                return false
+                --local prob_mult = tonumber(ModSettingGet("souls.enemy_soul_angry"))
+                --if prob_mult > 0 then return true end
+                return true
             end,
         },
         {
@@ -111,9 +111,9 @@ if ModSettingGet("souls.enable_enemies") == true then
                 ModLuaFileAppend("data/scripts/biomes/the_end.lua", "mods/souls/files/scripts/enemies/soul_rogue_the_end.lua")
             end,
             func_enabled = function() 
-                local prob_mult = tonumber(ModSettingGet("souls.enemy_soul_rogue"))
-                if prob_mult > 0 then return true end
-                return false
+                --local prob_mult = tonumber(ModSettingGet("souls.enemy_soul_rogue"))
+                --if prob_mult > 0 then return true end
+                return true
             end,
         },
         {
@@ -121,9 +121,9 @@ if ModSettingGet("souls.enable_enemies") == true then
                 ModLuaFileAppend("data/scripts/biomes/the_end.lua", "mods/souls/files/scripts/enemies/soul_eye_the_end.lua")
             end,
             func_enabled = function() 
-                local prob_mult = tonumber(ModSettingGet("souls.enemy_soul_eye"))
-                if prob_mult > 0 then return true end
-                return false
+                --local prob_mult = tonumber(ModSettingGet("souls.enemy_soul_eye"))
+                --if prob_mult > 0 then return true end
+                return true
             end,
         },
         {
@@ -131,7 +131,7 @@ if ModSettingGet("souls.enable_enemies") == true then
                 ModLuaFileAppend("data/scripts/biomes/fungiforest.lua", "mods/souls/files/scripts/enemies/gnomes_fungiforest.lua")
             end,
             func_enabled = function() 
-                return true
+                return ModSettingGet("souls.collect_soul_from_entity")
             end,
         },
     }

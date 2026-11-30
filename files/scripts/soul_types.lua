@@ -100,7 +100,7 @@ soul_sparks = {
     boss = "souls_living_particles",
     mage_corrupted = "blood",
     ghost_whisp = "fire",
-}
+} 
 
 soul_colours = {
     bat = {r=1.0, g=0.6, b=1.0},
@@ -118,4 +118,22 @@ soul_colours = {
     boss = {r=1.0, g=0.85, b=0.85},
     mage_corrupted = {r=0.6, g=0.05, b=0.05},
     ghost_whisp = {r=0.9, g=0.9, b=0.65},
+}
+
+soul_price_multipliers = {
+    bat = 0.9,
+    fly = 1,
+    friendly = 1,
+    mage = 1,
+    orcs = 1.2,
+    slimes = 2,
+    spider = 1,
+    zombie = 1.2,
+    worm = 0.5,
+    fungus = 1,
+    ghost = 1,
+    souls_void = 0.4,
+    boss = 1,
+    mage_corrupted = 0.8,
+    ghost_whisp = 0.8,
 }

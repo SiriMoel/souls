@@ -62,6 +62,13 @@ function interacting(entity_who_interacted, entity_interacted, interactable_name
                 EntityRemoveFromParent(item)
                 local frame = GameGetFrameNum()
                 EntityApplyTransform(item, x,  y - 30)
+                local comps_bought = EntityGetComponentIncludingDisabled(item, "LuaComponent", "souls_void_gate_bought") or {}
+                if #comps_bought > 0 then
+                    for _, comp in ipairs(comps_bought) do
+                        local script = ComponentGetValue2(comp, "script_source_file")
+                        dofile_once(script).void_gate_bought(item)
+                    end
+                end
             end
         else
             SoulsPrint("You do not have enough souls for this.")

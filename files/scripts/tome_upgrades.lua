@@ -1,4 +1,5 @@
-function CheckIsTomeMaxed(tome)
+function CheckIsTomeMaxed(tome, do_print)
+    do_print = do_print or false
     local comp = EntityGetFirstComponentIncludingDisabled(tome, "AbilityComponent")
     if comp ~= nil then
         local deck_capacity = ComponentObjectGetValue2(comp, "gun_config", "deck_capacity")
@@ -30,7 +31,9 @@ function CheckIsTomeMaxed(tome)
                     str = str .. ", " .. v
                 end
             end
-            GamePrint("Maxed tome stats: " .. str)
+            if do_print then
+                GamePrint("Maxed tome stats: " .. str)
+            end
         end
     end
     return false

@@ -1,0 +1,95 @@
+<Entity name="$item_souls_soul_blood_container" tags="item">
+
+    <AbilityComponent
+        ui_name="$item_souls_soul_blood_container" 
+        throw_as_item="1"
+        ><gun_config
+			deck_capacity="0"
+		></gun_config>
+    </AbilityComponent>
+
+	<ItemComponent
+		_tags="enabled_in_world"
+    	is_pickable="1"
+  		is_equipable_forced="1"
+	  	ui_sprite="mods/souls/files/entities/items/soul_blood_container/sprite.png"
+        item_name="$item_souls_soul_blood_container"
+        ui_description="$itemdesc_souls_soul_blood_container"
+    	play_hover_animation="0"
+        play_spinning_animation="0"
+        always_use_item_name_in_ui="1"
+        preferred_inventory="QUICK"
+	></ItemComponent>
+
+  	<VelocityComponent
+	    _tags="enabled_in_world"
+	  	gravity_y="400"
+	  	air_friction="0.55"
+	  	terminal_velocity="1000"
+    ></VelocityComponent>
+	
+  	<SimplePhysicsComponent
+	    _tags="enabled_in_world"
+		_enabled="0"
+	></SimplePhysicsComponent>
+  
+  	<HitboxComponent 
+	    _tags="enabled_in_world"
+	    aabb_max_x="4" 
+	    aabb_max_y="4" 
+	    aabb_min_x="-4" 
+	    aabb_min_y="-4" 
+	    is_enemy="0" 
+	    is_item="1" 
+	    is_player="0"
+    ></HitboxComponent>
+
+  	<LightComponent 
+	    _tags="enabled_in_hand,enabled_in_world"
+		r="118"
+		g="255"
+		b="255"
+	    radius="48"
+	></LightComponent>
+
+	<SpriteComponent
+		_tags="enabled_in_hand,enabled_in_world"
+		_enabled="1"
+		offset_x="4"
+		offset_y="4"
+		image_file="mods/souls/files/entities/items/soul_blood_container/sprite_in_hand.png"
+        z_index="-1.5"
+	></SpriteComponent>
+
+    <PotionComponent
+        _tags="enabled_in_hand,enabled_in_world"
+        spray_velocity_coeff="75"
+        spray_velocity_normalized_min="0.75"
+        dont_spray_static_materials="1"
+        dont_spray_just_leak_gas_materials="1"
+    ></PotionComponent>
+
+	<MaterialSuckerComponent 
+    	_tags="enabled_in_world,enabled_in_hand"
+    	barrel_size="5000"
+    	num_cells_sucked_per_frame="15"
+	  	material_type="0"
+	  	suck_tag="[souls_soul_blood]"
+  	></MaterialSuckerComponent>
+
+    <MaterialInventoryComponent 
+        _tags="enabled_in_world,enabled_in_hand,enabled_in_inventory"
+        drop_as_item="0" 
+        on_death_spill="1"
+        leak_pressure_min="0.07"
+        leak_on_damage_percent="1"
+        min_damage_to_leak="0.0"
+        death_throw_particle_velocity_coeff="0.5"
+        do_reactions="0"
+        do_reactions_explosions="0"
+        do_reactions_entities="0"
+        ><count_per_material_type
+	    ></count_per_material_type>
+    </MaterialInventoryComponent>
+	
+</Entity>

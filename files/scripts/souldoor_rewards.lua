@@ -1,3 +1,5 @@
+-- this is not used anymore (structure reworked, see gate_shop.lua)
+
 soul_spells = {
     { probability = 0.9, id = "SOULS_REAPING_SHOT", },
     { probability = 0.9, id = "SOULS_WAND_CONSUMES_X_SOULS", },

@@ -17,29 +17,6 @@ local new_actions = {
 			local caster = GetUpdatedEntityID()
 			--EditSoulCounts({["orcs"] = 1}, caster)
 			AcquireManySouls(caster)
-			--SoulsPrintImportant("hello", "hello", "divine")
-			--[[local x, y = EntityGetTransform(caster)
-			local crystals = {
-				"mods/souls/files/entities/items/soulcrystals/alchemist.xml",
-				"mods/souls/files/entities/items/soulcrystals/banshee.xml",
-				"mods/souls/files/entities/items/soulcrystals/deer.xml",
-				"mods/souls/files/entities/items/soulcrystals/dragon.xml",
-				"mods/souls/files/entities/items/soulcrystals/fish.xml",
-				"mods/souls/files/entities/items/soulcrystals/ghost.xml",
-				"mods/souls/files/entities/items/soulcrystals/limbs.xml",
-				"mods/souls/files/entities/items/soulcrystals/meat.xml",
-				"mods/souls/files/entities/items/soulcrystals/pit.xml",
-				"mods/souls/files/entities/items/soulcrystals/tiny.xml",
-				"mods/souls/files/entities/items/soulcrystals/wizard.xml",
-			}
-			if ModIsEnabled("Apotheosis") then
-				table.insert(crystals, "mods/souls/files/entities/items/soulcrystals/apotheosis/toxic_worm.xml")
-				table.insert(crystals, "mods/souls/files/entities/items/soulcrystals/apotheosis/hot_spider.xml")
-				table.insert(crystals, "mods/souls/files/entities/items/soulcrystals/apotheosis/austria.xml")
-			end
-			for i = 1, #crystals do
-				EntityLoad(crystals[i], x + 5 * i, y - 5)
-			end
 		end,
 	},]]
 	{

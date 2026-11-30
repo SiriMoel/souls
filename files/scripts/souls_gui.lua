@@ -158,6 +158,8 @@ function SoulsGuiUpdate()
     --GuiOptionsAdd(souls_gui, GUI_OPTION.DrawFadeIn)
     local tome_gui_open = GlobalsGetValue("souls.tome_gui_open", "0")
     if tome_gui_open == "1" then
+        local free_upgrades = tonumber(GlobalsGetValue("souls.free_tome_upgrades", "0"))
+
         local tome = EntityGetWithTag("soul_tome")[1]
         if tome == nil then return end
 
@@ -168,7 +170,7 @@ function SoulsGuiUpdate()
         for i, upgrade in ipairs(tome_upgrades) do
             local comp_upgrade_count = EntityGetFirstComponentIncludingDisabled(tome, "VariableStorageComponent", "tome_upgrade_" .. i)
             local upgrade_count = ComponentGetValue2(comp_upgrade_count, "value_int") or 0
-            local upgrade_cost = upgrade.func_cost(upgrade_count) 
+            local upgrade_cost = (free_upgrades > 0 and 0) or upgrade.func_cost(upgrade_count) 
             
             local x = start_x + upgrade_width * (i - 1)
             local y = start_y
@@ -215,7 +217,11 @@ function SoulsGuiUpdate()
             text_outline(cost_text, cost_text_x, cost_text_y, 3)
             GuiZSetForNextWidget(souls_gui, 3)
             if soulcounts["total"] >= upgrade_cost then
-                GuiColorSetForNextWidget(souls_gui, 0.25, 0.89, 0.87, 1.0)
+                if free_upgrades > 0 then
+                    GuiColorSetForNextWidget(souls_gui, 0.95, 0.8, 0.29, 1.0)
+                else
+                    GuiColorSetForNextWidget(souls_gui, 0.25, 0.89, 0.87, 1.0)
+                end
             else
                 GuiColorSetForNextWidget(souls_gui, 0.7, 0.4, 0.55, 1.0)
             end
@@ -226,9 +232,12 @@ function SoulsGuiUpdate()
                 GamePlaySound("data/audio/Desktop/projectiles.bank", "projectiles/enlightened_laser/launch_dark", player_x, player_y)
                 if SoulCount("total", player) >= upgrade_cost then
                     if SpellUseSouls(player, upgrade_cost) then
+                        if free_upgrades > 0 then
+                            GlobalsSetValue("souls.free_tome_upgrades", tostring(free_upgrades - 1))
+                        end
                         upgrade.func_apply(tome)
                         ComponentSetValue2(comp_upgrade_count, "value_int", upgrade_count + 1)
-                        local maxed = CheckIsTomeMaxed(tome)
+                        local maxed = CheckIsTomeMaxed(tome, true)
                         if maxed then
                             if not GameHasFlagRun("souls_tome_maxed") then
                                 GameAddFlagRun("souls_tome_maxed")

@@ -1,4 +1,5 @@
 dofile_once("mods/souls/files/scripts/souls.lua")
+dofile_once("mods/souls/files/scripts/tome_upgrades.lua")
 dofile_once("data/scripts/gun/gun_actions.lua")
 
 GateSouls = {
@@ -32,7 +33,7 @@ gate_shop_items = {
             {GateSouls.USUAL, {5, 15}},
             {GateSouls.USUAL, {5, 15}},
             {{"bat", "worm", "ghost", "fungus"}, {5, 10}},
-            {GateSouls.ALL, {1, 5}},
+            {GateSouls.ALL, {1, 5}, true},
         },
         chance = function()
             return 7.0
@@ -52,7 +53,7 @@ gate_shop_items = {
             {GateSouls.ALL, {1, 10}},
         },
         chance = function()
-            return 6.0
+            return 5.0
         end,
         spawn = function(x, y)
             local item = CreateItemActionEntity(GetRandomAction(x + GameGetFrameNum(), y, 5), x, y)
@@ -67,10 +68,10 @@ gate_shop_items = {
             {GateSouls.USUAL, {10, 40}},
             {GateSouls.USUAL, {5, 25}},
             {{"bat", "slimes", "fungus", "orcs", "ghost", "mage"}, {10, 20}},
-            {{"souls_void", "boss", "bat", "worm"}, {0, 4}},
+            {{"souls_void", "boss", "bat", "worm"}, {0, 4}, true},
         },
         chance = function()
-            return 2.0
+            return 1.6
         end,
         spawn = function(x, y)
             local item = CreateItemActionEntity(GetRandomAction(x + GameGetFrameNum(), y, 6), x, y)
@@ -81,11 +82,11 @@ gate_shop_items = {
         id = "sentinel_spell",
         spell = true,
         price = {
-            {GateSouls.USUAL, 10},
-            {GateSouls.USUAL, 10},
-            {GateSouls.USUAL, 10},
-            {GateSouls.USUAL, 5},
-            {"souls_void", 3},
+            {GateSouls.USUAL, 7},
+            {GateSouls.USUAL, 7},
+            {GateSouls.USUAL, 7},
+            {GateSouls.USUAL, 7},
+            {"souls_void", 3, true},
         },
         chance = function()
             return 0.1
@@ -103,7 +104,7 @@ gate_shop_items = {
             {GateSouls.USUAL, 20},
             {GateSouls.USUAL, 20},
             {GateSouls.ALL, {1, 15}},
-            {"boss", 1},
+            {"boss", 1, true},
         },
         chance = function()
             return 0.3
@@ -135,6 +136,7 @@ gate_shop_items = {
     },
     {
         id = "heart_fullhp",
+        particles_material = "spark_green",
         price = {
             {"soul", {50, 100}},
             {{"mage", "worm", "bat", "ghost"}, {0, 15}},
@@ -151,15 +153,74 @@ gate_shop_items = {
     {
         id = "boss_soul",
         name = "Boss Soul",
+        particles_material = "souls_living_particles",
         price = {
             {"soul", {35, 70}},
-            {"souls_void", {0, 2}}
+            {"souls_void", {0, 2}, true}
         },
         chance = function()
-            return 0.9
+            return 0.6
         end,
         spawn = function(x, y)
             local item = EntityLoad("mods/souls/files/entities/souls/boss.xml", x, y)
+            return item
+        end,
+    },
+    {
+        id = "void_soul",
+        name = "Void Soul",
+        price = {
+            {"friendly", {15, 35}},
+        },
+        chance = function()
+            return 0.4
+        end,
+        spawn = function(x, y)
+            local item = EntityLoad("mods/souls/files/entities/souls/souls_void.xml", x, y)
+            return item
+        end,
+    },
+    {
+        id = "free_tome_upgrade",
+        particles_material = "gold",
+        price = {
+            {GateSouls.USUAL, {5, 10}},
+            {GateSouls.USUAL, {5, 10}},
+            {GateSouls.ALL, {5, 10}},
+            {GateSouls.USUAL, {0, 10}},
+        },
+        chance = function()
+            local chance = 0.0
+            local player = EntityGetWithTag("player_unit")[1]
+            local tomes = EntityGetWithTag("soul_tome") or {}
+            if #tomes > 0 then
+                local tome = tomes[1]
+                if EntityGetRootEntity(tome) == player and not CheckIsTomeMaxed(tome, false) then
+                    chance = 1.0
+                end
+            end
+            return chance
+        end,
+        spawn = function(x, y)
+            local item = EntityLoad("mods/souls/files/entities/items/free_tome_upgrade/item.xml", x, y)
+            return item
+        end,
+    },
+    {
+        id = "soul_blood_container",
+        emitted_material_name = "souls_soul_blood",
+        price = {
+            {GateSouls.USUAL, {5, 8}},
+            {GateSouls.USUAL, {5, 8}},
+            {GateSouls.USUAL, {5, 8}},
+            {GateSouls.USUAL, {5, 8}},
+        },
+        chance = function()
+            return 1.2
+        end,
+        spawn = function(x, y)
+            local item = EntityLoad("mods/souls/files/entities/items/soul_blood_container/item.xml", x, y)
+            AddMaterialInventoryMaterial(item, "souls_soul_blood_1", 500)
             return item
         end,
     },
@@ -238,6 +299,12 @@ function GateShop(shop)
             ComponentSetValue2(comp_interact, "ui_text", interact_text)
         end
 
+        local comp_part = EntityGetFirstComponentIncludingDisabled(shop, "ParticleEmitterComponent")
+        if comp_part ~= nil then
+            local mat = item.particles_material or "souls_soul_particles"
+            ComponentSetValue2(comp_part, "emitted_material_name", mat)
+        end
+
         local soul_prices = {}
         for i, v in ipairs(item.price) do
             SetRandomSeed(x + frame + i, y)
@@ -252,7 +319,7 @@ function GateShop(shop)
                 price = Random(v[2][1], v[2][2])
             end
             if price > 0 then
-                soul_prices[tostring(soul)] = (soul_prices[tostring(soul)] or 0) + price
+                soul_prices[tostring(soul)] = (soul_prices[tostring(soul)] or 0) + math.ceil(price * ((v[3] == true and 1) or soul_price_multipliers[tostring(soul)] or 1))
             end
         end
         if soul_prices["soul"] ~= nil then

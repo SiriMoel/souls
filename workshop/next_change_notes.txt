@@ -2,6 +2,7 @@
 
 NEW
 - Void Gate structure rework
+- Item: Container for Soul Blood
 
 CHANGED/FIXED
 - Increased max tome upgrade soul cost (42 -> 50)

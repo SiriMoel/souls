@@ -296,6 +296,7 @@ function OnPlayerSpawned(player)
     GlobalsSetValue("souls.bosses_revived", "0")
     GlobalsSetValue("souls.hauntings_killed", "0")
     GlobalsSetValue("souls.shifted_frame", "0")
+    GlobalsSetValue("souls.free_tome_upgrades", "0")
     
     EntityAddComponent2(player, "LuaComponent", {
         script_damage_about_to_be_received = "mods/souls/files/scripts/player_damage_handler.lua",

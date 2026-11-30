@@ -24,10 +24,13 @@ end
 local comp_speed = EntityGetFirstComponentIncludingDisabled(this, "VariableStorageComponent", "speed")
 local speed = ComponentGetValue2(comp_speed, "value_float")
 
-local min_speed = 0.4
+local min_speed = 0.3
 local normal_speed = 1.0
-local max_speed = 3.0
-local speed_inc = 0.03
+local max_speed = 2.5
+local speed_inc = 0.02
+
+local gnomes = EntityGetInRadiusWithTag(x, y, 120, "souls_gnome") or {}
+max_speed = math.max(max_speed - 0.4 * #gnomes, min_speed)
 
 local stop_dist = 10
 

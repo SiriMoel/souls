@@ -234,9 +234,10 @@ function SoulsGuiUpdate()
                     if SpellUseSouls(player, upgrade_cost) then
                         if free_upgrades > 0 then
                             GlobalsSetValue("souls.free_tome_upgrades", tostring(free_upgrades - 1))
+                        else
+                            ComponentSetValue2(comp_upgrade_count, "value_int", upgrade_count + 1)
                         end
                         upgrade.func_apply(tome)
-                        ComponentSetValue2(comp_upgrade_count, "value_int", upgrade_count + 1)
                         local maxed = CheckIsTomeMaxed(tome, true)
                         if maxed then
                             if not GameHasFlagRun("souls_tome_maxed") then

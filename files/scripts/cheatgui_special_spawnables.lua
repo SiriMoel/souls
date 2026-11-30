@@ -59,6 +59,11 @@ local souls_to_add = {
         name = "Void Gate (rework)",
         xml = "gate.xml",
     },
+    {
+        path = "data/entities/animals/souls_gnome.xml",
+        name = "Gnome",
+        xml = "gnome.xml",
+    },
 }
 
 for i,v in ipairs(souls_to_add) do

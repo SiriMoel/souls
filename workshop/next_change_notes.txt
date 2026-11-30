@@ -3,6 +3,8 @@
 NEW
 - Void Gate structure rework
 - Item: Container for Soul Blood
+- Enemy: Viikatemies
+- Added soul type selecting for phylactery fuelling
 
 CHANGED/FIXED
 - Increased max tome upgrade soul cost (42 -> 50)

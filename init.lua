@@ -126,6 +126,14 @@ if ModSettingGet("souls.enable_enemies") == true then
                 return false
             end,
         },
+        {
+            func_add = function()
+                ModLuaFileAppend("data/scripts/biomes/fungiforest.lua", "mods/souls/files/scripts/enemies/gnomes_fungiforest.lua")
+            end,
+            func_enabled = function() 
+                return true
+            end,
+        },
     }
     for _, v in ipairs(enemies) do
         --[[if v.func_enabled() == true then

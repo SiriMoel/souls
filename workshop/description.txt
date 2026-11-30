@@ -8,7 +8,7 @@ Spells added by this mod have different effects depending on what type of soul y
 [b]44[/b] spells
 [b]4[/b] perks
 [b]9+[/b] items
-[b]7[/b] enemies
+[b]8[/b] enemies
 [b]5[/b] structures
 [b]10+[/b] materials
 [b]13[/b] soul types

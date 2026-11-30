@@ -1,0 +1,91 @@
+<Sprite 
+    default_animation="gnome" 
+    filename="mods/souls/files/entities/animals/gnome/sprite.png" 
+    offset_x="7" 
+    offset_y="14" >
+
+    <RectAnimation 
+        name="gnome"
+        pos_x="0"
+        pos_y="0"
+        frame_count="3" 
+        frames_per_row="3" 
+        frame_wait="0.09"
+        frame_width="15" 
+        frame_height="16"
+        loop="1"
+    ></RectAnimation>
+
+    <RectAnimation 
+        name="look"
+        pos_x="0"
+        pos_y="16"
+        frame_count="4" 
+        frames_per_row="4" 
+        frame_wait="0.55"
+        frame_width="15" 
+        frame_height="16"
+        loop="0"
+    ></RectAnimation>
+
+    <RectAnimation 
+        name="jump"
+        pos_x="0"
+        pos_y="32"
+        frame_count="4" 
+        frames_per_row="4" 
+        frame_wait="0.08"
+        frame_width="15" 
+        frame_height="16"
+        loop="0"
+    ></RectAnimation>
+
+    <RectAnimation 
+        name="jump_end"
+        pos_x="0"
+        pos_y="48"
+        frame_count="5" 
+        frames_per_row="5" 
+        frame_wait="0.06"
+        frame_width="15" 
+        frame_height="16"
+        loop="0"
+    ></RectAnimation>
+
+    <RectAnimation 
+        name="fall_down"
+        pos_x="0"
+        pos_y="64"
+        frame_count="2" 
+        frames_per_row="2" 
+        frame_wait="0.07"
+        frame_width="15" 
+        frame_height="16"
+        loop="1"
+    ></RectAnimation>
+
+    <RectAnimation 
+        name="fall_up"
+        pos_x="0"
+        pos_y="80"
+        frame_count="2" 
+        frames_per_row="2" 
+        frame_wait="0.07"
+        frame_width="15" 
+        frame_height="16"
+        loop="1"
+    ></RectAnimation>
+
+    <RectAnimation 
+        name="bite"
+        pos_x="0"
+        pos_y="96"
+        frame_count="6" 
+        frames_per_row="6" 
+        frame_wait="0.05"
+        frame_width="15" 
+        frame_height="16"
+        loop="0"
+    ></RectAnimation>
+
+</Sprite>

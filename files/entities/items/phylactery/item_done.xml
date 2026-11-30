@@ -1,4 +1,4 @@
-<Entity name="$item_souls_phylactery_done" tags="item,souls_phylactery">
+<Entity name="$item_souls_phylactery_done" tags="item,souls_phylactery,souls_type_selecting">
 
     <AbilityComponent
         ui_name="$item_souls_phylactery_done" 

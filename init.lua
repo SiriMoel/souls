@@ -188,11 +188,7 @@ local function add_scene(table)
 end
 local scenes = {}
 local possible_scenes = {
-    --[[{ -- this is the old one
-        scene = {13080, 1650, "mods/souls/files/biome/souldoor/souldoor.xml", true},
-        func = function() return ModSettingGet("souls.enable_souldoor") end,
-    },]]
-    { -- this is the new one
+    {
         scene = {13080, 1650, "mods/souls/files/biome/gate/gate.xml", true},
         func = function() return ModSettingGet("souls.enable_souldoor") end,
     },
@@ -208,6 +204,10 @@ local possible_scenes = {
         scene = {-270, 18100, "mods/souls/files/biome/amphitheatre/amphitheatre.xml", false},
         func = function() return ModSettingGet("souls.enable_amphitheatre") end,
     },
+    --[[{ -- this is the new one
+        scene = {-270, 18100, "mods/souls/files/biome/theatre/theatre.xml", false},
+        func = function() return ModSettingGet("souls.enable_amphitheatre") end,
+    },]]
     {
         scene = {0, 19500, "mods/souls/files/biome/soulshop/soulshop.xml", true},
         func = function() return ModSettingGet("souls.enable_shop_structure") end,

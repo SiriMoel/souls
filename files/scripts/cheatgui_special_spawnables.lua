@@ -64,6 +64,11 @@ local souls_to_add = {
         name = "Gnome",
         xml = "gnome.xml",
     },
+    {
+        path = "mods/souls/files/biome/theatre/theatre.xml",
+        name = "Void Theatre (rework)",
+        xml = "theatre.xml",
+    },
 }
 
 for i,v in ipairs(souls_to_add) do

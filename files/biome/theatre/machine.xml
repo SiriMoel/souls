@@ -1,0 +1,24 @@
+<Entity tags="souls_theatre_machine">
+
+    <SpriteComponent
+        image_file="mods/souls/files/biome/theatre/machine.png"
+        offset_x="20"
+        offset_y="59"
+    ></SpriteComponent>
+
+    <LightComponent
+        _enabled="1"
+        offset_x="0"
+        offset_y="-30"
+        r="100"
+        g="230"
+        b="255"
+        radius="110"
+    ></LightComponent>
+
+    <LuaComponent
+        script_source_file="mods/souls/files/biome/theatre/machine.lua"
+        execute_every_n_frame="1"
+    ></LuaComponent>
+
+</Entity>

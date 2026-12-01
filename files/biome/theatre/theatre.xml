@@ -1,0 +1,21 @@
+<Entity tags="souls_theatre">
+
+	<VariableStorageComponent
+		_tags="theatre_challenge"
+		name="theatre_challenge"
+		value_int="0"
+	></VariableStorageComponent>
+
+	<VariableStorageComponent
+		_tags="enemies"
+		name="enemies"
+		value_int="0"
+	></VariableStorageComponent>
+
+	<LuaComponent
+        script_source_file="mods/souls/files/biome/theatre/spawn.lua"
+        execute_on_added="1"
+        remove_after_executed="1"
+    ></LuaComponent>
+
+</Entity>

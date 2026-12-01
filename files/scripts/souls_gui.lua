@@ -163,7 +163,7 @@ function SoulsGuiUpdate()
         local tome = EntityGetWithTag("soul_tome")[1]
         if tome == nil then return end
 
-        local upgrade_width = 30 * 4
+        local upgrade_width = 120
         local start_x = screen_width / 2 - upgrade_width * #tome_upgrades * 0.5
         local start_y = screen_height - 90
 

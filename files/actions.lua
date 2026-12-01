@@ -1,7 +1,7 @@
 dofile_once("mods/souls/files/scripts/souls.lua")
 
 local new_actions = {
-	{
+	--[[{
 		id = "HAX", -- DONT FORGET TO COMMENT THIS!!!
 		name = "cheating!",
 		description = "cheating!",
@@ -18,7 +18,7 @@ local new_actions = {
 			--EditSoulCounts({["orcs"] = 1}, caster)
 			AcquireManySouls(caster)
 		end,
-	},
+	},]]
 	{
 		id = "REAPING_SHOT",
 		name = "$action_souls_reaping_shot",
@@ -690,6 +690,24 @@ local new_actions = {
 				end
 				LastShootingStart = shooting_start
 			end
+		end,
+	},
+	{
+		id = "GRABBER",
+		name = "$action_souls_grabber",
+		description = "$actiondesc_souls_grabber",
+		sprite = "mods/souls/files/ui_gfx/gun_actions/grabber.png",
+		related_projectiles = {"mods/souls/files/entities/projectiles/grabber/projectile.xml"},
+		type = ACTION_TYPE_OTHER,
+		spawn_level = "3,4,5,6",
+		spawn_probability = "0.1,0.3,0.3,0.3",
+		price = 160,
+		mana = 55,
+		ai_never_uses = true,
+		action = function()
+			c.fire_rate_wait = c.fire_rate_wait + 15
+			current_reload_time = current_reload_time + 6
+			add_projectile("mods/souls/files/entities/projectiles/grabber/projectile.xml")
 		end,
 	},
 	{

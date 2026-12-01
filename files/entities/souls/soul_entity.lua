@@ -45,27 +45,47 @@ if frame_now <= frame_created + 30 then
         speed = min_speed
     end
 else
-    local targets = EntityGetInRadiusWithTag(x, y, 230, "player_unit") or {}
-    if #targets > 0 then
-        local player = targets[1]
+    local collectors = EntityGetInRadiusWithTag(x, y, 300, "souls_collector_good") or {}
+    if #collectors > 0 then
+        local target = collectors[1]
 
-        local p_x, p_y = EntityGetTransform(player)
-        p_y = p_y - 5
+        local t_x, t_y = EntityGetTransform(target)
 
-        if RaytraceSurfaces(x, y, p_x, p_y) then
+        if RaytraceSurfaces(x, y, t_x, t_y) then
             speed = math.max(speed - speed_inc, min_speed)
         else
-            speed = math.min(speed + 3 * speed_inc, max_speed)
+            speed = math.min(speed + 5 * speed_inc, max_speed)
         end
 
-        local dist_x = p_x - x
-        local dist_y = p_y - y
-
+        local dist_x = t_x - x
+        local dist_y = t_y - y
+        
         local dist_xy = math.sqrt(dist_x*dist_x + dist_y*dist_y)
 
         a = math.atan2(dist_y, dist_x)
     else
-        speed = math.max(speed - 5 * speed_inc, 0)
+        local targets = EntityGetInRadiusWithTag(x, y, 230, "player_unit") or {}
+        if #targets > 0 then
+            local player = targets[1]
+
+            local p_x, p_y = EntityGetTransform(player)
+            p_y = p_y - 5
+
+            if RaytraceSurfaces(x, y, p_x, p_y) then
+                speed = math.max(speed - speed_inc, min_speed)
+            else
+                speed = math.min(speed + 3 * speed_inc, max_speed)
+            end
+
+            local dist_x = p_x - x
+            local dist_y = p_y - y
+
+            local dist_xy = math.sqrt(dist_x*dist_x + dist_y*dist_y)
+
+            a = math.atan2(dist_y, dist_x)
+        else
+            speed = math.max(speed - 5 * speed_inc, 0)
+        end
     end
 end
 

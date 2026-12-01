@@ -95,7 +95,7 @@ else
     r = r - r * 0.02
 end
 
-if RaytraceSurfaces(x, y, x, y - 3) then
+if RaytraceSurfaces(x, y, x, y - 3) or RaytraceSurfaces(x - 1, y - 1, x + 1, y - 1) then
     local found_x, found_y = FindFreePositionForBody(x, y, vel_x, vel_y, 3)
     x = found_x
     y = found_y

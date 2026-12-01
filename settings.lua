@@ -124,6 +124,73 @@ function mod_setting_bool_souls(mod_id, gui, in_main_menu, im_id, setting)
 	mod_setting_tooltip(mod_id, gui, in_main_menu, setting)
 end
 
+function mod_setting_bool_souls_enemy(mod_id, gui, in_main_menu, im_id, setting)
+	local value = ModSettingGetNextValue( mod_setting_get_id(mod_id,setting) )
+	if type(value) ~= "boolean" then value = setting.value_default or false end
+
+    setting.souls_view = setting.souls_view or false
+
+    local text = "" 
+    if in_main_menu then
+		text = value and "ON!" or "Off"
+	else
+        text = GameTextGet(value and "$souls_setting_on" or "$souls_setting_off")
+    end
+    if value then
+        GuiColorSetForNextWidget(gui, 0.6, 1.0, 1.0, 1.0)
+    else
+        GuiColorSetForNextWidget(gui, 0.6, 0.4, 0.4, 1.0)
+    end
+	GuiText(gui, mod_setting_group_x_offset, 0, text, 1, "", true)
+
+    local view_image = setting.souls_view and (setting.enemy_icon or "mods/souls/files/ui_gfx/soul_mask.png") or "mods/souls/files/ui_gfx/enemy_icon.png"
+    local view_clicked = GuiImageButton(gui, im_id, mod_setting_group_x_offset + 20, -11, "", view_image)
+
+    if view_clicked then
+        setting.souls_view = not setting.souls_view
+    end
+
+    if setting.souls_view then
+        GuiColorSetForNextWidget(gui, 0.57, 1.0, 0.78, 1.0)
+        local enemy_text = setting.enemy_name .. ". "
+        local clicked, right_clicked = GuiButton(gui, im_id + 1, mod_setting_group_x_offset + 31, -11, enemy_text)
+
+        mod_setting_tooltip(mod_id, gui, in_main_menu, setting)
+
+        local enemy_text_width = GuiGetTextDimensions(gui, enemy_text)
+        GuiColorSetForNextWidget(gui, 0.25, 0.7, 0.89, 1.0)
+        --local clicked2, right_clicked2 = GuiButton(gui, im_id + 1, mod_setting_group_x_offset + 31 + enemy_text_width, -11, setting.enemy_desc)
+        --clicked = clicked or clicked2
+        GuiText(gui, mod_setting_group_x_offset + 31 + enemy_text_width, -11, setting.enemy_desc, 1, "", true)
+        right_clicked = right_clicked or right_clicked2
+        if clicked then
+		    ModSettingSetNextValue(mod_setting_get_id(mod_id,setting), not value, false)
+    		mod_setting_handle_change_callback(mod_id, gui, in_main_menu, setting, value, not value)
+	    end
+	    if right_clicked then
+		    local new_value = setting.value_default or false
+		    ModSettingSetNextValue(mod_setting_get_id(mod_id,setting), new_value, false)
+    		mod_setting_handle_change_callback(mod_id, gui, in_main_menu, setting, value, new_value)
+	    end
+    else
+        GuiColorSetForNextWidget(gui, 0.6, 0.6, 0.6, 1)
+        local clicked, right_clicked = GuiButton(gui, im_id + 1, mod_setting_group_x_offset + 31, -11, setting.ui_name)
+        if clicked then
+		    ModSettingSetNextValue(mod_setting_get_id(mod_id,setting), not value, false)
+    		mod_setting_handle_change_callback(mod_id, gui, in_main_menu, setting, value, not value)
+	    end
+	    if right_clicked then
+		    local new_value = setting.value_default or false
+		    ModSettingSetNextValue(mod_setting_get_id(mod_id,setting), new_value, false)
+    		mod_setting_handle_change_callback(mod_id, gui, in_main_menu, setting, value, new_value)
+	    end
+
+        mod_setting_tooltip(mod_id, gui, in_main_menu, setting)
+    end
+
+    --GuiColorSetForNextWidget(gui, 1, 1, 1, 1)
+end
+
 function mod_setting_enum_souls(mod_id, gui, in_main_menu, im_id, setting)
 	local value = ModSettingGetNextValue( mod_setting_get_id(mod_id,setting) )
 	if type(value) ~= "string" then value = setting.value_default or "" end
@@ -478,57 +545,82 @@ mod_settings = {
                 scope = MOD_SETTING_SCOPE_NEW_GAME,
                 ui_fn = mod_setting_bool_souls,
             },
-            --[[{ -- i dont think these chances worked/were useful nor do i know how to test if they did/were
-                id = "enemy_puppet_master",
-                ui_name = "Nukkejenmestari chance",
-                ui_description = "Adjust how often the Souls Master appears.",
-                value_default = "1",
-                values = {{"0", "0x"}, {"0.3", "0.3x"}, {"0.5", "0.5x"}, {"0.7", "0.7x"}, {"1", "1x"}, {"1.3", "1.3x"}, {"1.5", "1.5x"}},
+            {
+                id = "e_puppet_master",
+                ui_name = "Nukkejenmestari",
+                ui_description = "Should the Souls Master spawn?",
+                enemy_name = "Nukkejenmestari",
+                enemy_desc = "Found in the Magical Temple and the Wizard's Den.",
+                enemy_icon = "mods/souls/files/ui_gfx/enemy_icons/souls_puppet_master.png",
+                value_default = true,
                 scope = MOD_SETTING_SCOPE_NEW_GAME,
-                ui_fn = mod_setting_enum_souls,
+                ui_fn = mod_setting_bool_souls_enemy,
             },
             {
-                id = "enemy_soul_angry",
-                ui_name = "Ilkeä naama chance",
-                ui_description = "Adjust how often the Angry Soul appears.",
-                value_default = "1",
-                values = {{"0", "0x"}, {"0.3", "0.3x"}, {"0.5", "0.5x"}, {"0.7", "0.7x"}, {"1", "1x"}, {"1.3", "1.3x"}, {"1.5", "1.5x"}},
+                id = "e_soul_angry",
+                ui_name = "Ilkeä naama",
+                ui_description = "Should the Angry Soul spawn?",
+                enemy_name = "Ilkeä naama",
+                enemy_desc = "Found in the Wizard's Den and The Work.",
+                enemy_icon = "mods/souls/files/ui_gfx/enemy_icons/souls_soul_angry.png",
+                value_default = true,
                 scope = MOD_SETTING_SCOPE_NEW_GAME,
-                ui_fn = mod_setting_enum_souls,
+                ui_fn = mod_setting_bool_souls_enemy,
             },
             {
-                id = "enemy_soul_rogue",
-                ui_name = "Roisto sielu chance",
-                ui_description = "Adjust how often the Rogue Soul appears.",
-                value_default = "1",
-                values = {{"0", "0x"}, {"0.3", "0.3x"}, {"0.5", "0.5x"}, {"0.7", "0.7x"}, {"1", "1x"}, {"1.3", "1.3x"}, {"1.5", "1.5x"}},
+                id = "e_soul_rogue",
+                ui_name = "Roisto sielu",
+                ui_description = "Should the Rogue Soul spawn?",
+                enemy_name = "Roisto sielu",
+                enemy_desc = "A soul that escaped from the void. Found in The Work.",
+                enemy_icon = "mods/souls/files/ui_gfx/enemy_icons/souls_soul_rogue.png",
+                value_default = true,
                 scope = MOD_SETTING_SCOPE_NEW_GAME,
-                ui_fn = mod_setting_enum_souls,
+                ui_fn = mod_setting_bool_souls_enemy,
             },
             {
-                id = "enemy_soul_eye",
-                ui_name = "Sielun silmä chance",
-                ui_description = "Adjust how often the Soul Eye appears.",
-                value_default = "1",
-                values = {{"0", "0x"}, {"0.3", "0.3x"}, {"0.5", "0.5x"}, {"0.7", "0.7x"}, {"1", "1x"}, {"1.3", "1.3x"}, {"1.5", "1.5x"}},
+                id = "e_soul_eye",
+                ui_name = "Sielun silmä",
+                ui_description = "Should the Soul Eye spawn?",
+                enemy_name = "Sielun silmä",
+                enemy_desc = "A scout sent from the void. Found in The Work.",
+                enemy_icon = "mods/souls/files/ui_gfx/enemy_icons/souls_soul_eye.png",
+                value_default = true,
                 scope = MOD_SETTING_SCOPE_NEW_GAME,
-                ui_fn = mod_setting_enum_souls,
-            },]]
+                ui_fn = mod_setting_bool_souls_enemy,
+            },
+            {
+                id = "e_gnome",
+                ui_name = "Viikatemies",
+                ui_description = "Should reaper gnomes spawn?",
+                enemy_name = "Viikatemies",
+                enemy_desc = "A soul-hungry critter. Found in the Overgrown Cavern.",
+                enemy_icon = "mods/souls/files/ui_gfx/enemy_icons/souls_gnome.png",
+                value_default = true,
+                scope = MOD_SETTING_SCOPE_NEW_GAME,
+                ui_fn = mod_setting_bool_souls_enemy,
+            },
             {
                 id = "enable_hauntings",
                 ui_name = "Hauntings",
                 ui_description = "An optional encounter in some Orb Rooms.",
+                enemy_name = "Sielu",
+                enemy_desc = "A resident of the void.",
+                enemy_icon = "mods/souls/files/ui_gfx/enemy_icons/souls_haunting.png",
                 value_default = true,
                 scope = MOD_SETTING_SCOPE_RUNTIME,
-                ui_fn = mod_setting_bool_souls,
+                ui_fn = mod_setting_bool_souls_enemy,
             },
             {
                 id = "enable_banshee",
                 ui_name = "Huutava sielu",
                 ui_description = "A boss...",
+                enemy_name = "Huutava sielu",
+                enemy_desc = "A boss. Found in the Magical Temple.",
+                enemy_icon = "mods/souls/files/ui_gfx/enemy_icons/souls_boss_banshee.png",
                 value_default = true,
                 scope = MOD_SETTING_SCOPE_NEW_GAME,
-                ui_fn = mod_setting_bool_souls,
+                ui_fn = mod_setting_bool_souls_enemy,
             },
         },
     },
@@ -550,7 +642,7 @@ mod_settings = {
             {
                 id = "collect_soul_from_entity",
                 ui_name = "Soul pickup",
-                ui_description = "Should souls have to be picked up to be collected?",
+                ui_description = "Should souls have to be picked up to be collected?\nThe mod is designed around this setting being on. Some content may be affected if it isn't.",
                 value_default = true,
                 scope = MOD_SETTING_SCOPE_RUNTIME,
                 ui_fn = mod_setting_bool_souls,
@@ -595,17 +687,21 @@ end
 
 function souls_mod_settings_gui( mod_id, settings, gui, in_main_menu )
 	local im_id = 1
+    local function get_im_id()
+        im_id = im_id + 1
+        return im_id
+    end
     local souls_category_num = 0
 
 	for i,setting in ipairs(settings) do
 		if setting.category_id ~= nil then
 			-- setting category
-			GuiIdPush( gui, im_id )
+			GuiIdPush( gui, get_im_id() )
 			if setting.foldable then
 				local im_id2 = im_id
-				im_id = im_id + 1
+				--im_id = im_id + 1
                 souls_category_num = souls_category_num + 1
-				local clicked_category_heading = mod_setting_category_button_souls(mod_id, gui, im_id, im_id2, setting, in_main_menu, souls_category_num)
+				local clicked_category_heading = mod_setting_category_button_souls(mod_id, gui, get_im_id(), im_id2, setting, in_main_menu, souls_category_num)
 				if not setting._folded then
 					GuiAnimateBegin( gui )
 					GuiAnimateAlphaFadeIn( gui, 3458923234, 0.1, 0.0, clicked_category_heading )
@@ -634,18 +730,18 @@ function souls_mod_settings_gui( mod_id, settings, gui, in_main_menu )
 			if auto_gui and visible then
 				local value_type = type(setting.value_default)
 				if setting.not_setting then
-					mod_setting_title( mod_id, gui, in_main_menu, im_id, setting )
+					mod_setting_title( mod_id, gui, in_main_menu, get_im_id(), setting )
 				elseif value_type == "boolean" then
-					mod_setting_bool( mod_id, gui, in_main_menu, im_id, setting )
+					mod_setting_bool( mod_id, gui, in_main_menu, get_im_id(), setting )
 				elseif value_type == "number" then
-					mod_setting_number( mod_id, gui, in_main_menu, im_id, setting )
+					mod_setting_number( mod_id, gui, in_main_menu, get_im_id(), setting )
 				elseif value_type == "string" and setting.values ~= nil then
-					mod_setting_enum( mod_id, gui, in_main_menu, im_id, setting )
+					mod_setting_enum( mod_id, gui, in_main_menu, get_im_id(), setting )
 				elseif value_type == "string" then
-					mod_setting_text( mod_id, gui, in_main_menu, im_id, setting )
+					mod_setting_text( mod_id, gui, in_main_menu, get_im_id(), setting )
 				end
 			elseif visible then
-				setting.ui_fn( mod_id, gui, in_main_menu, im_id, setting )
+				setting.ui_fn( mod_id, gui, in_main_menu, get_im_id(), setting )
 			end
 		end
 

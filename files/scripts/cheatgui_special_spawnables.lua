@@ -1,9 +1,9 @@
 local souls_to_add = {
-    {
+    --[[{
         path = "mods/souls/files/entities/items/phylactery/item.xml",
         name = "Inactive Phylactery",
         xml = "item.xml",
-    },
+    },]]
     --[[{
         path = "data/entities/animals/souls_boss_soul.xml",
         name = "$animal_souls_boss_soul",
@@ -24,11 +24,11 @@ local souls_to_add = {
         name = "Haunting",
         xml = "entity.xml",
     },
-    {
+    --[[{
         path = "mods/souls/files/entities/items/soulward/soulward.xml",
         name = "Soulward",
         xml = "soulward.xml",
-    },
+    },]]
     {
         path = "mods/souls/files/entities/animals/boss_banshee/spawner.xml",
         name = "Banshee",

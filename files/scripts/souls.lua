@@ -912,31 +912,31 @@ function GenerateSoulShopItem(x, y, biomeid_) -- i think this is adapted from a 
 		end
 	end
 	offsetx = textwidth * 0.5 - 0.5
-    EntityAddComponent(card, "VariableStorageComponent", {
+    EntityAddComponent2(card, "VariableStorageComponent", {
         _tags="soulcost,soulshopitem",
         name="soulcost",
-        value_int=tostring(cardcost),
+        value_int=cardcost,
     })
-    EntityAddComponent(card, "InteractableComponent", {
+    EntityAddComponent2(card, "InteractableComponent", {
         _tags="soulshopitem,enabled_in_world",
-        radius="10",
+        radius=10,
         ui_text="PURCHASE: " .. GameTextGetTranslatedOrNot(name) .. " [" .. tostring(cardcost) .. " souls]",
         name="",
     })
-    EntityAddComponent(card, "LuaComponent", {
+    EntityAddComponent2(card, "LuaComponent", {
         _tags="soulshopitem,enabled_in_world",
         script_interacting="mods/souls/files/scripts/soulshopitem_interact.lua",
     })
-    EntityAddComponent(card, "SpriteComponent", { 
+    EntityAddComponent2(card, "SpriteComponent", { 
 		_tags="shop_cost,enabled_in_world,soulshopitem",
 		image_file="data/fonts/font_pixel_white.xml",
-		is_text_sprite="1",
-		offset_x=tostring(offsetx),
-		offset_y="25", 
-		update_transform="1" ,
-		update_transform_rotation="0",
+		is_text_sprite=true,
+		offset_x=offsetx,
+		offset_y=25, 
+		update_transform=true,
+		update_transform_rotation=false,
 		text=tostring(cardcost),
-		z_index="-1",
+		z_index=-1,
 	})
     --[[EntityAddComponent(card, "SpriteComponent", { 
 		_tags="enabled_in_world,soulshopitem",

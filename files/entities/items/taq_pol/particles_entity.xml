@@ -14,7 +14,7 @@
         use_velocity_as_rotation="0"
         scale.x="1" scale.y="1"
         scale_velocity.x="0" scale_velocity.y="0"
-        emission_interval_min_frames="2"
+        emission_interval_min_frames="3"
         emission_interval_max_frames="4"
         count_min="1" count_max="2"
         randomize_rotation.min="-0.3415"

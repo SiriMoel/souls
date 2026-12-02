@@ -15,8 +15,8 @@ gate_shop_items = {
         spell = true,
         price = {
             {GateSouls.USUAL, {7, 15}},
-            {{"slimes", "orcs", "zombie", "spider"}, {3, 10}},
-            {{"bat", "worm", "ghost", "fungus"}, {2, 5}},
+            {{"slimes", "orcs", "zombie", "spider"}, {5, 18}},
+            {{"bat", "worm", "ghost", "fungus"}, {2, 7}},
         },
         chance = function()
             return 6.0
@@ -30,10 +30,10 @@ gate_shop_items = {
         id = "spell_t4",
         spell = true,
         price = {
-            {GateSouls.USUAL, {5, 15}},
-            {GateSouls.USUAL, {5, 15}},
+            {GateSouls.USUAL, {8, 15}},
+            {GateSouls.USUAL, {8, 15}},
+            {GateSouls.USUAL, {5, 10}},
             {{"bat", "worm", "ghost", "fungus"}, {5, 10}},
-            {GateSouls.ALL, {1, 5}, true},
         },
         chance = function()
             return 7.0
@@ -47,10 +47,11 @@ gate_shop_items = {
         id = "spell_t5",
         spell = true,
         price = {
-            {GateSouls.USUAL, {15, 40}},
+            {GateSouls.USUAL, {15, 35}},
             {GateSouls.USUAL, {10, 30}},
-            {{"bat", "worm", "ghost"}, {0, 15}},
-            {GateSouls.ALL, {1, 10}},
+            {GateSouls.USUAL, {8, 15}},
+            {{"bat", "worm", "ghost", "mage"}, {2, 10}},
+            {GateSouls.ALL, {1, 8}},
         },
         chance = function()
             return 6.0
@@ -64,11 +65,11 @@ gate_shop_items = {
         id = "spell_t6",
         spell = true,
         price = {
-            {GateSouls.USUAL, {15, 35}},
-            {GateSouls.USUAL, {10, 40}},
-            {GateSouls.USUAL, {5, 25}},
+            {GateSouls.USUAL, {20, 40}},
+            {GateSouls.USUAL, {20, 35}},
+            {GateSouls.USUAL, {15, 30}},
             {{"bat", "slimes", "fungus", "orcs", "ghost", "mage"}, {10, 20}},
-            {{"souls_void", "boss", "bat", "worm"}, {0, 4}, true},
+            {{"souls_void", "boss", "bat", "worm"}, {0, 2}, true},
         },
         chance = function()
             return 1.7
@@ -100,8 +101,8 @@ gate_shop_items = {
         id = "tome_spell",
         spell = true,
         price = {
-            {GateSouls.USUAL, 20},
-            {GateSouls.USUAL, 20},
+            {GateSouls.USUAL, 30},
+            {GateSouls.USUAL, 30},
             {GateSouls.USUAL, 20},
             {GateSouls.ALL, {1, 15}},
             {"boss", 1, true},
@@ -119,17 +120,17 @@ gate_shop_items = {
         id = "reaping_spell",
         spell = true,
         price = {
-            {GateSouls.USUAL, {1, 10}},
-            {GateSouls.USUAL, {1, 10}},
-            {GateSouls.USUAL, {1, 10}},
-            {GateSouls.USUAL, {1, 10}},
-            {GateSouls.ALL, {1, 10}},
+            {GateSouls.USUAL, {6, 18}},
+            {GateSouls.USUAL, {6, 18}},
+            {GateSouls.USUAL, {6, 18}},
+            {GateSouls.USUAL, {6, 18}},
+            {GateSouls.ALL, {5, 12}},
         },
         chance = function()
             return 1.0
         end,
         spawn = function(x, y)
-            local opts = {"SOULS_REAPING_SHOT", "SOULS_RANDOM_REAP", "SOULS_SOULDOS", "SOULS_REAP_FROM_FIRE", "SOULS_NECRONOMICAL_REAP", "SOULS_ECHOREAP", "SOULS_REAP_SLIMY"}
+            local opts = {"SOULS_REAPING_SHOT", "SOULS_RANDOM_REAP", --[["SOULS_SOULDOS",]] "SOULS_REAP_FROM_FIRE", "SOULS_NECRONOMICAL_REAP", "SOULS_ECHOREAP", "SOULS_REAP_SLIMY"}
             local item = CreateItemActionEntity(opts[Random(1, #opts)], x, y)
             return item
         end,
@@ -186,8 +187,8 @@ gate_shop_items = {
         price = {
             {GateSouls.USUAL, {5, 10}},
             {GateSouls.USUAL, {5, 10}},
-            {GateSouls.ALL, {5, 10}},
-            {GateSouls.USUAL, {0, 10}},
+            {GateSouls.USUAL, {5, 10}},
+            {GateSouls.ALL, {0, 10}},
         },
         chance = function()
             local chance = 0.0
@@ -210,10 +211,10 @@ gate_shop_items = {
         id = "soul_blood_container",
         emitted_material_name = "souls_soul_blood",
         price = {
-            {GateSouls.USUAL, {5, 8}},
-            {GateSouls.USUAL, {5, 8}},
-            {GateSouls.USUAL, {5, 8}},
-            {GateSouls.USUAL, {5, 8}},
+            {GateSouls.USUAL, {7, 13}},
+            {GateSouls.USUAL, {7, 13}},
+            {GateSouls.USUAL, {5, 12}},
+            {GateSouls.USUAL, {5, 12}},
         },
         chance = function()
             return 0.8
@@ -230,7 +231,7 @@ gate_shop_items = {
             {GateSouls.USUAL, {15, 25}},
             {GateSouls.USUAL, {15, 25}},
             {GateSouls.USUAL, {15, 25}},
-            {"souls_void", 3}
+            {"souls_void", {1, 3}},
         },
         chance = function()
             return 0.2
@@ -258,10 +259,11 @@ gate_shop_items = {
     {
         id = "taq_pol", -- it is named taq pol in foolish flame after taq polymerase, the thermostable DNA polymerase used in PCR
         price = {
-            {GateSouls.USUAL, {20, 35}},
-            {GateSouls.USUAL, {20, 35}},
+            {GateSouls.USUAL, {18, 30}},
+            {GateSouls.USUAL, {18, 30}},
             {GateSouls.USUAL, {15, 25}},
             {GateSouls.USUAL, {15, 25}},
+            {GateSouls.ALL, {4, 6}},
         },
         chance = function()
             return 1.5

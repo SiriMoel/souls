@@ -45,6 +45,7 @@ function TheatreGuiUpdate(player)
 
     GuiIdPushString(theatre_gui, "theatre_gui_" .. this)
 
+    local soul_types, all_soul_types, shifts = GetSoulTypes()
     local soulcounts = SoulCounts()
 
     GuiOptionsAdd(theatre_gui, GUI_OPTION.NoPositionTween)
@@ -77,6 +78,7 @@ function TheatreGuiUpdate(player)
             local p = c.price[ii]
             local soul = p[1]
             local price = p[2]
+            if shifts[soul] ~= nil then soul = shifts[soul] end
             GuiImage(theatre_gui, get_gui_id(), c_pos.x - 7, c_pos.y + 50 + 17 * ii, "mods/souls/files/soul_sprites/souls.xml", 1, 1.5, 1.5, 0, GUI_RECT_ANIMATION_PLAYBACK.Loop, soul .. "_a")
             local price_text = "x" .. tostring(price)
             local text_x = c_pos.x + 9

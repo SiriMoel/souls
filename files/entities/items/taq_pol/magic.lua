@@ -2,7 +2,7 @@ local this = GetUpdatedEntityID()
 
 local x, y = EntityGetTransform(this)
 
-local targets = EntityGetInRadiusWithTag(x, y, 5, "card_action") or {}
+local targets = EntityGetInRadiusWithTag(x, y, 8, "card_action") or {}
 
 if #targets > 0 then
     for i=1,#targets do

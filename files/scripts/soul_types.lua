@@ -121,12 +121,12 @@ soul_colours = {
 }
 
 soul_price_multipliers = {
-    bat = 0.9,
+    bat = 0.8,
     fly = 1,
     friendly = 1,
     mage = 1,
     orcs = 1.2,
-    slimes = 2,
+    slimes = 1.6,
     spider = 1,
     zombie = 1.2,
     worm = 0.5,

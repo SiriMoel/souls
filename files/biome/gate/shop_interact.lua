@@ -7,6 +7,7 @@ function interacting(entity_who_interacted, entity_interacted, interactable_name
     local shop = GetUpdatedEntityID()
     local x, y = EntityGetTransform(shop)
 
+    local soul_types, all_soul_types, shifts = GetSoulTypes()
     local soulcounts = SoulCounts(entity_who_interacted)
 
     local ok = true
@@ -14,17 +15,15 @@ function interacting(entity_who_interacted, entity_interacted, interactable_name
     local price_any = 0
     local to_pay = {}
 
-    local soul_types, all_soul_types, shifts = GetSoulTypes()
-
     local price_comps = EntityGetComponentIncludingDisabled(shop, "VariableStorageComponent", "shop_price") or {}
     if #price_comps > 0 then
         for _, comp in ipairs(price_comps) do
             local soul = ComponentGetValue2(comp, "name")
             local amt = ComponentGetValue2(comp, "value_int")
+            if shifts[soul] ~= nil then soul = shifts[soul] end
             if soul == "soul" then
                 price_any = price_any + amt
             else
-                --soul = shifts[soul] or soul
                 if soulcounts[tostring(soul)] >= amt then
                     to_pay[tostring(soul)] = (to_pay[tostring(soul)] or 0) + amt
                 else

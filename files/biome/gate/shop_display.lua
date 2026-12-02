@@ -43,6 +43,7 @@ function ShopGuiUpdate()
 
     GuiIdPushString(shop_gui, "shop_gui_" .. shop)
 
+    local soul_types, all_soul_types, shifts = GetSoulTypes()
     local soulcounts = SoulCounts()
 
     local price_comps = EntityGetComponentIncludingDisabled(shop, "VariableStorageComponent", "shop_price") or {}
@@ -51,6 +52,7 @@ function ShopGuiUpdate()
             local comp = price_comps[i]
             local soul = ComponentGetValue2(comp, "name")
             local price = ComponentGetValue2(comp, "value_int")
+            if shifts[soul] ~= nil then soul = shifts[soul] end
             GuiImage(shop_gui, get_gui_id(), shop_x - 7, shop_y + 17 * i, "mods/souls/files/soul_sprites/souls.xml", 1, 1.5, 1.5, 0, GUI_RECT_ANIMATION_PLAYBACK.Loop, soul .. "_a")
             local price_text = "x" .. tostring(price)
             local text_x = shop_x + 9

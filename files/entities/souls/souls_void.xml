@@ -1,4 +1,4 @@
-<Entity>
+<Entity tags="souls_soul,souls_void_soul">
 
     <Base file="mods/souls/files/entities/souls/base_soul_entity.xml">
         <SpriteComponent

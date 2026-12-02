@@ -693,24 +693,6 @@ local new_actions = {
 		end,
 	},
 	{
-		id = "GRABBER",
-		name = "$action_souls_grabber",
-		description = "$actiondesc_souls_grabber",
-		sprite = "mods/souls/files/ui_gfx/gun_actions/grabber.png",
-		related_projectiles = {"mods/souls/files/entities/projectiles/grabber/projectile.xml"},
-		type = ACTION_TYPE_OTHER,
-		spawn_level = "3,4,5,6",
-		spawn_probability = "0.1,0.3,0.3,0.3",
-		price = 160,
-		mana = 55,
-		ai_never_uses = true,
-		action = function()
-			c.fire_rate_wait = c.fire_rate_wait + 15
-			current_reload_time = current_reload_time + 6
-			add_projectile("mods/souls/files/entities/projectiles/grabber/projectile.xml")
-		end,
-	},
-	{
 		id = "SOUL_FOCUS",
 		name = "$action_souls_soul_focus",
 		description = "$actiondesc_souls_soul_focus",
@@ -1115,6 +1097,24 @@ local new_actions = {
 		end,
 	},
 	{
+		id = "GRABBER",
+		name = "$action_souls_grabber",
+		description = "$actiondesc_souls_grabber",
+		sprite = "mods/souls/files/ui_gfx/gun_actions/grabber.png",
+		related_projectiles = {"mods/souls/files/entities/projectiles/grabber/projectile.xml"},
+		type = ACTION_TYPE_OTHER,
+		spawn_level = "3,4,5,6",
+		spawn_probability = "0.1,0.3,0.3,0.3",
+		price = 160,
+		mana = 55,
+		ai_never_uses = true,
+		action = function()
+			c.fire_rate_wait = c.fire_rate_wait + 15
+			current_reload_time = current_reload_time + 6
+			add_projectile("mods/souls/files/entities/projectiles/grabber/projectile.xml")
+		end,
+	},
+	{
 		id = "SOUL_HEALER", 
 		name = "$action_souls_soul_healer",
 		description = "$actiondesc_souls_soul_healer",
@@ -1273,26 +1273,24 @@ local new_actions = {
 		spawn_level = "4,5,6,10",
 		spawn_probability = "0.2,0.3,0.3,0.1",
 		price = 150,
-		mana = 40,
+		mana = 30,
 		ai_never_uses = true,
 		custom_xml_file = "mods/souls/files/entities/misc/card_soul_spell_mage.xml",
 		action = function()
-			c.fire_rate_wait = c.fire_rate_wait + 30
+			c.fire_rate_wait = c.fire_rate_wait + 20
 			if reflecting then
 				c.damage_projectile_add = c.damage_projectile_add + 1
-				c.damage_fire_add = c.damage_fire_add + 1
 				c.damage_critical_chance = c.damage_critical_chance + 100
 				return 
 			end
 			local caster = GetUpdatedEntityID()
-			if SpellUseSpecificSouls(caster, {["mage"] = 2}) then
-				souls_used_count = souls_used_count + 2
+			if SpellUseSpecificSouls(caster, {["mage"] = 1}) then
+				souls_used_count = souls_used_count + 1
 				c.damage_projectile_add = c.damage_projectile_add + 1
-				c.damage_fire_add = c.damage_fire_add + 1
 				c.damage_critical_chance = c.damage_critical_chance + 100
 				c.extra_entities = c.extra_entities .. "mods/souls/files/entities/projectiles/soul_spell_mage/soul_spell_mage.xml,"
 			else
-				SoulsPrint("You do not have enough Mage souls for this. (3)", "say_not_enough")
+				SoulsPrint("You do not have enough Mage souls for this. (1)", "say_not_enough")
 			end
 			draw_actions(1, true)
 		end,

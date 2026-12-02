@@ -4,13 +4,15 @@ NEW
 - Void Gate structure rework
 - Spell: Soul Grabber
 - Item: Container for Soul Blood
+- Item: Spell Cloning Apparatus
 - Enemy: Viikatemies
 - Added soul type selecting for phylactery fuelling
 
 CHANGED/FIXED
 - Updated enemy settings (and reimplemented on/off for each enemy)
 - Increased max tome upgrade soul cost (42 -> 50)
-- Nukkejenmestari will drop void souls
+- Nukkejenmestari (Souls enemy) will drop void souls
+- Buffed Magegun (spell) and reduced its mage soul cost (2 -> 1)
 
 INTERNAL
-- ???
+- 'souls_soulless' entity tag

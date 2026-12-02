@@ -642,7 +642,7 @@ mod_settings = {
             {
                 id = "collect_soul_from_entity",
                 ui_name = "Soul pickup",
-                ui_description = "Should souls have to be picked up to be collected?\nThe mod is designed around this setting being on. Some content may be affected if it isn't.",
+                ui_description = "Should souls have to be picked up to be collected?\nThe mod is designed around this setting being on.\nA small portion of the mod's content will be affected if it isn't.",
                 value_default = true,
                 scope = MOD_SETTING_SCOPE_RUNTIME,
                 ui_fn = mod_setting_bool_souls,

@@ -53,7 +53,7 @@ gate_shop_items = {
             {GateSouls.ALL, {1, 10}},
         },
         chance = function()
-            return 5.0
+            return 6.0
         end,
         spawn = function(x, y)
             local item = CreateItemActionEntity(GetRandomAction(x + GameGetFrameNum(), y, 5), x, y)
@@ -71,7 +71,7 @@ gate_shop_items = {
             {{"souls_void", "boss", "bat", "worm"}, {0, 4}, true},
         },
         chance = function()
-            return 1.6
+            return 1.7
         end,
         spawn = function(x, y)
             local item = CreateItemActionEntity(GetRandomAction(x + GameGetFrameNum(), y, 6), x, y)
@@ -140,7 +140,7 @@ gate_shop_items = {
         price = {
             {"soul", {50, 100}},
             {{"mage", "worm", "bat", "ghost"}, {0, 15}},
-            {"boss", 1},
+            {"boss", {0, 1}},
         },
         chance = function()
             return 0.7
@@ -196,7 +196,7 @@ gate_shop_items = {
             if #tomes > 0 then
                 local tome = tomes[1]
                 if EntityGetRootEntity(tome) == player and not CheckIsTomeMaxed(tome, false) then
-                    chance = 1.0
+                    chance = 1.4
                 end
             end
             return chance
@@ -216,11 +216,58 @@ gate_shop_items = {
             {GateSouls.USUAL, {5, 8}},
         },
         chance = function()
-            return 1.2
+            return 0.8
         end,
         spawn = function(x, y)
             local item = EntityLoad("mods/souls/files/entities/items/soul_blood_container/item.xml", x, y)
             AddMaterialInventoryMaterial(item, "souls_soul_blood_1", 500)
+            return item
+        end,
+    },
+    {
+        id = "soulward",
+        price = {
+            {GateSouls.USUAL, {15, 25}},
+            {GateSouls.USUAL, {15, 25}},
+            {GateSouls.USUAL, {15, 25}},
+            {"souls_void", 3}
+        },
+        chance = function()
+            return 0.2
+        end,
+        spawn = function(x, y)
+            local item = EntityLoad("mods/souls/files/entities/items/soulward/soulward.xml", x, y)
+            return item
+        end,
+    },
+    {
+        id = "soul_refresh",
+        price = {
+            {"soul", 15},
+            {GateSouls.USUAL, {5, 10}},
+            {GateSouls.USUAL, {5, 10}},
+        },
+        chance = function()
+            return 0.6
+        end,
+        spawn = function(x, y)
+            local item = EntityLoad("mods/souls/files/entities/items/soulrefresh/thing.xml", x, y)
+            return item
+        end,
+    },
+    {
+        id = "taq_pol", -- it is named taq pol in foolish flame after taq polymerase, the thermostable DNA polymerase used in PCR
+        price = {
+            {GateSouls.USUAL, {20, 35}},
+            {GateSouls.USUAL, {20, 35}},
+            {GateSouls.USUAL, {15, 25}},
+            {GateSouls.USUAL, {15, 25}},
+        },
+        chance = function()
+            return 1.5
+        end,
+        spawn = function(x, y)
+            local item = EntityLoad("mods/souls/files/entities/items/taq_pol/item.xml", x, y)
             return item
         end,
     },

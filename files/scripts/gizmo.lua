@@ -57,7 +57,7 @@ if ModIsEnabled("Apotheosis") then
 end
 for _, path in ipairs(bosses) do
     for content in nxml.edit_file(path) do
-        content:set("tags", content:get("tags") .. ",souls_boss")
+        content:set("tags", content:get("tags") .. ",souls_boss") -- is this bad? "tag limit" or something
         content:create_children(
             { LuaComponent = {
         		script_death="mods/souls/files/scripts/boss_death.lua",
@@ -108,12 +108,15 @@ local fix_souls = {
 }
 for _, v in ipairs(fix_souls) do
     for content in nxml.edit_file(v.path) do
-        content:create_children(
-            { VariableStorageComponent = {
-    		    _tags = "souls_force_soul_type",
-		        name = "souls_force_soul_type",
-		        value_string = v.soul
-    	    }}
+            if v.soul == "no" then
+                content:set("tags", content:get("tags") .. ",souls_soulless")
+            else
+                content:create_children({ VariableStorageComponent = {
+        		    _tags = "souls_force_soul_type",
+		            name = "souls_force_soul_type",
+		            value_string = v.soul
+    	        }}
+            end
         ) 
     end
 end

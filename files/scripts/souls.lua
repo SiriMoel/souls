@@ -315,12 +315,14 @@ function SoulsDeath(this, entity_thats_responsible)
         end
     end
     if next(souls) ~= nil then
-        if GameHasFlagRun("souls_cursed") then
+        --[[if GameHasFlagRun("souls_cursed") then
             for soul, amt in pairs(souls) do
                 souls[soul] = amt * 2
             end
+        end]]
+        if not EntityHasTag(this, "souls_soulless") then
+            DontFearTheReaper(souls, this)
         end
-        DontFearTheReaper(souls, this)
     end
 end
 

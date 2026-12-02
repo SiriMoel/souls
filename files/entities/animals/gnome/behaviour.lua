@@ -30,7 +30,7 @@ if target ~= -1 then
     local dist = math.sqrt(dist_x ^ 2 + dist_y ^ 2)
     local a = math.atan2(dist_y, dist_x)
 
-    local jump_power = 300
+    local jump_power = 400 -- <400 and they miss the souls :/
     if EntityHasTag(target, "player_unit") then
         jump_power = 160
     end
@@ -63,8 +63,10 @@ if target == -1 or EntityHasTag(target, "player_unit") then
     if #targets > 0 then
         for i = 1, #targets do
             local t = targets[i]
-            target = t
-            break
+            if not EntityHasTag(t, "souls_void_soul") then
+                target = t
+                break
+            end
         end
     else
        GamePlayAnimation(this, "look", 10, "gnome", 9)
@@ -87,8 +89,8 @@ if target == -1 then
     end
 end
 
-if math.abs(vel_y) >= 20 and math.abs(vel_x) >= 10 then
-    local looking = math.atan2(vel_y, vel_x)
+if math.abs(vel_y_prev) >= 35 and math.abs(vel_x_prev) >= 20 then
+    local looking = math.atan2(vel_y_prev, vel_x_prev)
     local diff = looking - r
     r = r + diff * 0.02
 else
@@ -96,7 +98,7 @@ else
 end
 
 if RaytraceSurfaces(x, y, x, y - 3) or RaytraceSurfaces(x - 1, y - 1, x + 1, y - 1) then
-    local found_x, found_y = FindFreePositionForBody(x, y, vel_x, vel_y, 3)
+    local found_x, found_y = FindFreePositionForBody(x, y, vel_x, vel_y, 4)
     x = found_x
     y = found_y
     --target = -1

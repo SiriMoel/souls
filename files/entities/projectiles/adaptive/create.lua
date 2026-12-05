@@ -12,7 +12,7 @@ if soul_effects[soul] ~= nil then
     soul_effects[soul](proj, comp_proj, comp_part)
 end
 
-SoulsPrint("A " .. GameTextGetTranslatedOrNot(soul_names[soul]) .. " soul was consumed!", "say_consumed_soul")
+--SoulsPrint("1 " .. GameTextGetTranslatedOrNot(soul_names[soul]) .. " soul was consumed", "say_consumed_soul")
 
 local spec = EntityGetFirstComponent(proj, "SpriteParticleEmitterComponent", "adaptive_soul")
 if spec ~= nil then

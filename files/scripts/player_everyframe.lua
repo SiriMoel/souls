@@ -67,7 +67,7 @@ if InputIsKeyDown(souls_key) then
             if selected_soul ~= nil and soul_n ~= val_comp and not (selected_soul == "soul" and val_comp == 0) then
                 local soul = (selected_soul == "soul" and "any") or SoulNameCheck(soul_types[soul_n])
                 ComponentSetValue2(comp, "value_int", (selected_soul == "soul" and 0) or soul_n)
-                GamePrint("This item will now consume " .. soul .. " souls.")
+                GamePrint("This item will now consume " .. soul .. " souls")
             end
         end
     end

@@ -1,7 +1,7 @@
 dofile_once("mods/souls/files/scripts/souls.lua")
 
 local new_actions = {
-	--[[{
+	{
 		id = "HAX", -- DONT FORGET TO COMMENT THIS!!!
 		name = "cheating!",
 		description = "cheating!",
@@ -18,7 +18,7 @@ local new_actions = {
 			--EditSoulCounts({["orcs"] = 1}, caster)
 			AcquireManySouls(caster)
 		end,
-	},]]
+	},
 	{
 		id = "REAPING_SHOT",
 		name = "$action_souls_reaping_shot",
@@ -172,15 +172,10 @@ local new_actions = {
 				add_projectile("mods/souls/files/entities/projectiles/soul_blast/soul_blast.xml")
 				return 
 			end
-			local caster = GetUpdatedEntityID()
-			local success, soul = SpellUseSouls(caster, 1)
+			local success, soul = ActionUseSouls(1)
 			if success then
 				add_projectile("mods/souls/files/entities/projectiles/soul_blast/soul_blast.xml")
 				c.extra_entities = c.extra_entities .. "mods/souls/files/entities/projectiles/adaptive/" .. soul .. ".xml,"
-				souls_used_count = souls_used_count + 1
-			else
-				souls_not_enough = true
-	    		souls_not_enough_count = souls_not_enough_count + 1
 			end
 		end,
 	},
@@ -202,15 +197,10 @@ local new_actions = {
 				add_projectile("mods/souls/files/entities/projectiles/soul_arrow/proj.xml")
 				return 
 			end
-			local caster = GetUpdatedEntityID()
-			local success, soul = SpellUseSouls(caster, 1)
+			local success, soul = ActionUseSouls(1)
 			if success then
 				add_projectile("mods/souls/files/entities/projectiles/soul_arrow/proj.xml")
 				c.extra_entities = c.extra_entities .. "mods/souls/files/entities/projectiles/adaptive/" .. soul .. ".xml,"
-				souls_used_count = souls_used_count + 1
-			else
-				souls_not_enough = true
-	    		souls_not_enough_count = souls_not_enough_count + 1
 			end
 		end,
 	},
@@ -232,15 +222,10 @@ local new_actions = {
 				add_projectile("mods/souls/files/entities/projectiles/soul_bolt/proj.xml")
 				return 
 			end
-			local caster = GetUpdatedEntityID()
-			local success, soul = SpellUseSouls(caster, 1)
+			local success, soul = ActionUseSouls(1)
 			if success then
 				add_projectile("mods/souls/files/entities/projectiles/soul_bolt/proj.xml")
 				c.extra_entities = c.extra_entities .. "mods/souls/files/entities/projectiles/adaptive/" .. soul .. ".xml,"
-				souls_used_count = souls_used_count + 1
-			else
-				souls_not_enough = true
-	    		souls_not_enough_count = souls_not_enough_count + 1
 			end
 		end,
 	},
@@ -262,15 +247,10 @@ local new_actions = {
 				add_projectile("mods/souls/files/entities/projectiles/soul_ball/soul_ball.xml")
 				return 
 			end
-			local caster = GetUpdatedEntityID()
-			local success, soul = SpellUseSouls(caster, 1)
+			local success, soul = ActionUseSouls(1)
 			if success then
 				add_projectile("mods/souls/files/entities/projectiles/soul_ball/soul_ball.xml")
 				c.extra_entities = c.extra_entities .. "mods/souls/files/entities/projectiles/adaptive/" .. soul .. ".xml,"
-				souls_used_count = souls_used_count + 1
-			else
-				souls_not_enough = true
-	    		souls_not_enough_count = souls_not_enough_count + 1
 			end
 		end,
 	},
@@ -292,15 +272,10 @@ local new_actions = {
 				add_projectile("mods/souls/files/entities/projectiles/soul_meteor/proj.xml")
 				return
 			end
-			local caster = GetUpdatedEntityID()
-			local success, soul = SpellUseSouls(caster, 1)
+			local success, soul = ActionUseSouls(1)
 			if success then
 				add_projectile("mods/souls/files/entities/projectiles/soul_meteor/proj.xml")
 				c.extra_entities = c.extra_entities .. "mods/souls/files/entities/projectiles/adaptive/" .. soul .. ".xml,"
-				souls_used_count = souls_used_count + 1
-			else
-				souls_not_enough = true
-	    		souls_not_enough_count = souls_not_enough_count + 1
 			end
 		end,
 	},
@@ -338,14 +313,8 @@ local new_actions = {
 		action = function()
 			c.fire_rate_wait = c.fire_rate_wait + 15
 			if reflecting then return end
-			local entity = GetUpdatedEntityID()
-			local wand = 0
-			local inv_comp = EntityGetFirstComponentIncludingDisabled(entity, "Inventory2Component")
-			if inv_comp then
-				wand = ComponentGetValue2(inv_comp, "mActiveItem")
-			end
-			local tome = EntityGetWithTag("soul_tome")[1]
-			local comp_ca = EntityGetFirstComponentIncludingDisabled(tome, "VariableStorageComponent", "current_attack") or 0
+			if not souls_is_tome then return end
+			local comp_ca = EntityGetFirstComponentIncludingDisabled(souls_wand, "VariableStorageComponent", "current_attack") or 0
 			local ca = tonumber(ComponentGetValue(comp_ca, "value_string"))
 			local function TomeAddProjectiles()
 				if ca == 1 then -- tome shot
@@ -373,12 +342,8 @@ local new_actions = {
 				end
 			end
 			if wand == tome then
-				if SpellUseSouls(entity, 3) then
+				if ActionUseSouls(3) then
 					TomeAddProjectiles()
-					souls_used_count = souls_used_count + 3
-				else
-					souls_not_enough = true
-	    			souls_not_enough_count = souls_not_enough_count + 3
 				end
 			end
 		end,
@@ -399,14 +364,8 @@ local new_actions = {
 		action = function()
 			c.fire_rate_wait = c.fire_rate_wait + 20
 			if reflecting then return end
-			local entity = GetUpdatedEntityID()
-			local wand = 0
-			local inv_comp = EntityGetFirstComponentIncludingDisabled(entity, "Inventory2Component")
-			if inv_comp then
-				wand = ComponentGetValue2(inv_comp, "mActiveItem")
-			end
-			local tome = EntityGetWithTag("soul_tome")[1]
-			local comp_ca = EntityGetFirstComponentIncludingDisabled(tome, "VariableStorageComponent", "current_attack") or 0
+			if not souls_is_tome then return end
+			local comp_ca = EntityGetFirstComponentIncludingDisabled(souls_wand, "VariableStorageComponent", "current_attack") or 0
 			local ca = tonumber(ComponentGetValue(comp_ca, "value_string"))
 			local function TomeAddProjectiles()
 				if ca == 1 then -- tome spear
@@ -419,7 +378,7 @@ local new_actions = {
 				end
 				if ca == 3 then -- tome buff
 					c.fire_rate_wait = c.fire_rate_wait + 20
-					local effects = EntityGetAllChildren(caster, "souls_effect_tome_buff") or {}
+					local effects = EntityGetAllChildren(souls_caster, "souls_effect_tome_buff") or {}
 					if #effects > 0 then
 						local effect = effects[1]
 						local gec = EntityGetFirstComponent(effect, "GameEffectComponent")
@@ -429,17 +388,13 @@ local new_actions = {
 							ComponentSetValue2(gec, "frames", frames)
 						end
 					else
-						local effect = LoadGameEffectEntityTo(caster, "mods/souls/files/entities/misc/effect_tome_buff/effect.xml")
+						local effect = LoadGameEffectEntityTo(souls_caster, "mods/souls/files/entities/misc/effect_tome_buff/effect.xml")
 					end
 				end
 			end
 			if wand == tome then
-				if SpellUseSouls(entity, 3) then
+				if ActionUseSouls(3) then
 					TomeAddProjectiles()
-					souls_used_count = souls_used_count + 3
-				else
-					souls_not_enough = true
-	    			souls_not_enough_count = souls_not_enough_count + 3
 				end
 			end
 		end,
@@ -464,22 +419,10 @@ local new_actions = {
 				add_projectile("mods/souls/files/entities/projectiles/tome_slice/proj.xml")
 				return 
 			end
-			local caster = GetUpdatedEntityID()
-			local comp_inv = EntityGetFirstComponentIncludingDisabled(caster, "Inventory2Component")
-			if comp_inv ~= nil then
-				local wand = ComponentGetValue2(comp_inv, "mActiveItem")
-				if EntityHasTag(wand, "soul_tome") then
-					local success, soul = SpellUseSouls(caster, 1)
-					if success then
-						add_projectile("mods/souls/files/entities/projectiles/tome_slice/proj.xml")
-						souls_used_count = souls_used_count + 1
-					else
-						souls_not_enough = true
-    					souls_not_enough_count = souls_not_enough_count + 1
-					end
-				else
-					GamePrint("Tome Slice can only be casted by the tome.")
-				end
+			if not souls_is_tome then return end
+			local success, soul = ActionUseSouls(1)
+			if success then
+				add_projectile("mods/souls/files/entities/projectiles/tome_slice/proj.xml")	
 			end
 		end,
 	},
@@ -503,28 +446,20 @@ local new_actions = {
 				add_projectile("mods/souls/files/entities/projectiles/tome_launcher/proj.xml")
 				return 
 			end
-			local caster = GetUpdatedEntityID()
-			local comp_inv = EntityGetFirstComponentIncludingDisabled(caster, "Inventory2Component")
-			if comp_inv ~= nil then
-				local wand = ComponentGetValue2(comp_inv, "mActiveItem")
-				if EntityHasTag(wand, "soul_tome") then
-					local comp = EntityGetFirstComponentIncludingDisabled(wand, "VariableStorageComponent", "launcher_souls_loaded")
-					if comp ~= nil then
-						local count = ComponentGetValue2(comp, "value_int")
-						if count > 0 then
-							for i = 1, count do
-								add_projectile("mods/souls/files/entities/projectiles/tome_launcher/proj.xml")
-							end
-							souls_used_count = souls_used_count + count
-							current_reload_time = current_reload_time + 3 * count
-							ComponentSetValue2(comp, "value_int", 0)
-						else
-							GamePrint("No souls loaded.")
-							current_reload_time = current_reload_time + 3
-						end
+			if not souls_is_tome then return end
+			local comp = EntityGetFirstComponentIncludingDisabled(souls_wand, "VariableStorageComponent", "launcher_souls_loaded")
+			if comp ~= nil then
+				local count = ComponentGetValue2(comp, "value_int")
+				if count > 0 then
+					for i = 1, count do
+						add_projectile("mods/souls/files/entities/projectiles/tome_launcher/proj.xml")
 					end
+					souls_used["total"] = souls_used["total"] + count
+					current_reload_time = current_reload_time + 3 * count
+					ComponentSetValue2(comp, "value_int", 0)
 				else
-					GamePrint("Tome Launcher can only be casted by the tome.")
+					GamePrint("No souls loaded")
+					current_reload_time = current_reload_time + 3
 				end
 			end
 		end,
@@ -546,31 +481,19 @@ local new_actions = {
 				add_projectile("mods/souls/files/entities/projectiles/tome_laser/projectile.xml")
 				return 
 			end
-			local caster = GetUpdatedEntityID()
-			local comp_inv = EntityGetFirstComponentIncludingDisabled(caster, "Inventory2Component")
-			if comp_inv ~= nil then
-				local wand = ComponentGetValue2(comp_inv, "mActiveItem")
-				if EntityHasTag(wand, "soul_tome") then
-					local e = EntityGetAllChildren(caster, "souls_tome_laser_effect") or {}
-					if #e > 0 then
-						c.fire_rate_wait = c.fire_rate_wait - 12
-						current_reload_time = current_reload_time - 6
-						add_projectile("mods/souls/files/entities/projectiles/tome_laser/projectile.xml")
-					else
-						local success, soul = SpellUseSouls(caster, 3)
-						if success then
-							LoadGameEffectEntityTo(caster, "mods/souls/files/entities/misc/effect_tome_laser.xml")
-							c.fire_rate_wait = c.fire_rate_wait - 12
-							current_reload_time = current_reload_time - 6
-							add_projectile("mods/souls/files/entities/projectiles/tome_laser/projectile.xml")
-							souls_used_count = souls_used_count + 3
-						else
-							souls_not_enough = true
-    						souls_not_enough_count = souls_not_enough_count + 3
-						end
-					end
-				else
-					GamePrint("Tome Laser can only be casted by the tome.")
+			if not souls_is_tome then return end
+			local e = EntityGetAllChildren(souls_caster, "souls_tome_laser_effect") or {}
+			if #e > 0 then
+				c.fire_rate_wait = c.fire_rate_wait - 12
+				current_reload_time = current_reload_time - 6
+				add_projectile("mods/souls/files/entities/projectiles/tome_laser/projectile.xml")
+			else
+				local success = ActionUseSouls(3)
+				if success then
+					LoadGameEffectEntityTo(souls_caster, "mods/souls/files/entities/misc/effect_tome_laser.xml")
+					c.fire_rate_wait = c.fire_rate_wait - 12
+					current_reload_time = current_reload_time - 6
+					add_projectile("mods/souls/files/entities/projectiles/tome_laser/projectile.xml")
 				end
 			end
 		end,
@@ -592,9 +515,7 @@ local new_actions = {
 				c.damage_projectile_add = c.damage_projectile_add + 0.24
 				return 
 			end
-			local caster = GetUpdatedEntityID()
-			if SpellUseSouls(caster, 1) then
-				souls_used_count = souls_used_count + 1
+			if ActionUseSouls(1) then
 				c.extra_entities = c.extra_entities .. "mods/souls/files/entities/projectiles/soul_speed/soul_speed_fx.xml,"
 				c.speed_multiplier = c.speed_multiplier * 2
 				c.damage_projectile_add = c.damage_projectile_add + 0.24
@@ -603,31 +524,10 @@ local new_actions = {
 				elseif c.speed_multiplier < 0 then
 					c.speed_multiplier = 0
 				end
-			else
-				souls_not_enough = true
-    			souls_not_enough_count = souls_not_enough_count + 1
 			end
 			draw_actions(1, true)
 		end,
 	},
-	--[[{
-		id = "SOUL_BOOST",
-		name = "$action_souls_soul_boost",
-		description = "$actiondesc_souls_soul_boost",
-		sprite = "mods/souls/files/ui_gfx/gun_actions/soul_boost.png",
-		type = ACTION_TYPE_MODIFIER,
-		spawn_level = "2,3,4,5,6",
-		spawn_probability = "0.5,0.7,0.8,0.8,0.7",
-		price = 100,
-		mana = 30,
-		ai_never_uses = true,
-		action = function()
-			c.fire_rate_wait = c.fire_rate_wait + 12
-			c.extra_entities = c.extra_entities .. "mods/souls/files/entities/projectiles/soul_boost/entity.xml,"
-			souls_used_count = souls_used_count + 1
-			draw_actions(1, true)
-		end,
-	},]]
 	{
 		id = "REAPING_FIELD",
 		name = "$action_souls_reaping_field",
@@ -743,18 +643,13 @@ local new_actions = {
 				c.damage_projectile_add = c.damage_projectile_add + 0.24
 				return 
 			end
-			local total = SoulCount("total")
-			local count = math.min(math.ceil(total * 0.04), 100)
-			if SpellUseSouls(GetUpdatedEntityID(), count) then
-				souls_used_count = souls_used_count + count
+			local count = math.min(math.ceil(souls_counts["total"] * 0.04), 100)
+			if ActionUseSouls(count) then
 				c.damage_projectile_add = c.damage_projectile_add + 0.24 * count
 				shot_effects.recoil_knockback = shot_effects.recoil_knockback + 1.0 * count
-				for i=1,math.min(count, 10) do
+				for i = 1, math.min(count, 10) do
 					c.extra_entities = c.extra_entities .. "mods/souls/files/entities/particles/souls_to_power.xml,"
 				end
-			else
-				souls_not_enough = true
-    			souls_not_enough_count = souls_not_enough_count + count
 			end
 			draw_actions(1, true)
 		end,
@@ -778,18 +673,12 @@ local new_actions = {
 				c.damage_projectile_add = c.damage_projectile_add + 0.2
 				return 
 			end
-			local caster = GetUpdatedEntityID()
-			local x, y = EntityGetTransform(GetPlayer())
-			local wand = 0
-			local inv_comp = EntityGetFirstComponentIncludingDisabled(caster, "Inventory2Component")
-			if inv_comp then
-				wand = ComponentGetValue2(inv_comp, "mActiveItem")
-			end
-			local card = CurrentCard(wand) -- does this actually work?
+			local x, y = EntityGetTransform(souls_caster)
+			local card = CurrentCard(souls_wand) -- does this actually work?
 			local comp_soulstrike = EntityGetFirstComponentIncludingDisabled(card, "VariableStorageComponent", "soul_strike_amount") or 0
 			local soul_strike_amount = ComponentGetValue2(comp_soulstrike, "value_int") or 0
 			if soul_strike_amount > 0 then
-				souls_used_count = souls_used_count + soul_strike_amount
+				souls_used["total"] = souls_used["total"] + soul_strike_amount
 				c.speed_multiplier = c.speed_multiplier * (1 + 0.3 * soul_strike_amount)
 				c.damage_projectile_add = c.damage_projectile_add + 0.2 * soul_strike_amount
 				for i = 1, math.min(soul_strike_amount, 5) do
@@ -812,22 +701,17 @@ local new_actions = {
 		sprite = "mods/souls/files/ui_gfx/gun_actions/soul_crit.png",
 		type = ACTION_TYPE_MODIFIER,
 		spawn_level = "1,2,3,4,5,6",
-		spawn_probability = "1,1,1,1,1,0.7",
+		spawn_probability = "0.6,0.8,1,1,0.8,0.7",
 		price = 100,
-		mana = 8,
+		mana = 2,
 		ai_never_uses = true,
 		action = function()
 			if reflecting then 
 				c.damage_critical_chance = c.damage_critical_chance + 100
 				return 
 			end
-			local entity = GetUpdatedEntityID()
-			if SpellUseSouls(entity, 1) then
-				souls_used_count = souls_used_count + 1
+			if ActionUseSouls(1) then
 				c.damage_critical_chance = c.damage_critical_chance + 100
-			else
-				souls_not_enough = true
-    			souls_not_enough_count = souls_not_enough_count + 1
 			end
 			draw_actions(1, true)
 		end,
@@ -848,8 +732,7 @@ local new_actions = {
 				c.damage_projectile_add = c.damage_projectile_add + 0.2
 				return
 			end
-			local count = SoulCount("boss")
-			c.damage_projectile_add = c.damage_projectile_add + 0.2 * count
+			c.damage_projectile_add = c.damage_projectile_add + 0.2 * souls_counts["boss"]
 			draw_actions(1, true)
 		end,
 	},
@@ -869,8 +752,7 @@ local new_actions = {
 				c.speed_multiplier = c.speed_multiplier * 1.1
 				return 
 			end
-			local count = SoulCount("boss")
-			c.speed_multiplier = c.speed_multiplier * (1 + (0.15 * count))
+			c.speed_multiplier = c.speed_multiplier * (1 + (0.15 * souls_counts["boss"]))
 			if c.speed_multiplier >= 20 then
 				c.speed_multiplier = math.min(c.speed_multiplier, 20)
 			elseif c.speed_multiplier < 0 then
@@ -893,7 +775,7 @@ local new_actions = {
 		action = function()
 			local count = 1
 			if not reflecting then
-				count = SoulCount("boss")
+				count = souls_counts["boss"]
 			end
 			c.fire_rate_wait = c.fire_rate_wait - 3 * count
 			current_reload_time = current_reload_time - 1 * count
@@ -915,19 +797,13 @@ local new_actions = {
 		action = function()
 			c.fire_rate_wait = c.fire_rate_wait + 30
 			if reflecting then return end
-			local caster = GetUpdatedEntityID()
-			if SpellUseSouls(caster, 1) then
-				souls_used_count = souls_used_count + 1
-				local chance = souls_used_count * 9
-				if souls_not_enough then chance = 0 end
+			if ActionUseSouls(1) then
+				local chance = souls_used["total"] * 9
 				if Random(1, 100) <= chance then
 					local amt = SoulCount("total_boss", caster)
 					c.damage_projectile_add = c.damage_projectile_add + 0.04 * amt
 					c.extra_entities = c.extra_entities .. "mods/souls/files/entities/projectiles/resonate/entity.xml,"
 				end
-			else
-				souls_not_enough = true
-    			souls_not_enough_count = souls_not_enough_count + 1
 			end
 			draw_actions(1, true)
 		end,
@@ -946,10 +822,8 @@ local new_actions = {
 		action = function()
 			c.fire_rate_wait = c.fire_rate_wait + 30
 			if reflecting then return end
-			local caster = GetUpdatedEntityID()
-			if SpellUseSouls(caster, 1) then
-				souls_used_count = souls_used_count + 1
-				local effects = EntityGetAllChildren(caster, "souls_sight_effect") or {}
+			if ActionUseSouls(1) then
+				local effects = EntityGetAllChildren(souls_caster, "souls_sight_effect") or {}
 				if #effects > 0 then
 					local effect = effects[1]
 					local gec = EntityGetFirstComponent(effect, "GameEffectComponent")
@@ -959,7 +833,7 @@ local new_actions = {
 						ComponentSetValue2(gec, "frames", frames)
 					end
 				else
-					local effect = LoadGameEffectEntityTo(caster, "mods/souls/files/entities/misc/effect_sight/effect.xml")
+					local effect = LoadGameEffectEntityTo(souls_caster, "mods/souls/files/entities/misc/effect_sight/effect.xml")
 					local gec = EntityGetFirstComponent(effect, "GameEffectComponent")
 					if gec ~= nil then
 						local frames = ComponentGetValue2(gec, "frames")
@@ -967,9 +841,6 @@ local new_actions = {
 						ComponentSetValue2(gec, "frames", frames)
 					end
 				end
-			else
-				souls_not_enough = true
-    			souls_not_enough_count = souls_not_enough_count + 1
 			end
 		end,
 	},
@@ -1073,7 +944,6 @@ local new_actions = {
 		action = function(recursion_level, iteration)
 			c.fire_rate_wait = c.fire_rate_wait + 30
 			if reflecting then return end
-			local caster = GetUpdatedEntityID()
 			local spell = {}
 			if #deck > 0 then
 				spell = deck[1]
@@ -1086,12 +956,8 @@ local new_actions = {
 				if spell.max_uses ~= nil then
 					cost = math.floor(3 * (1 - (spell.uses_remaining / spell.max_uses)))
 				end
-				if SpellUseSouls(caster, cost) then
-					souls_used_count = souls_used_count + cost
+				if ActionUseSouls(cost) then
 					spell.action(rec)
-				else
-					souls_not_enough = true
-    				souls_not_enough_count = souls_not_enough_count + cost
 				end
 			end
 		end,
@@ -1164,23 +1030,14 @@ local new_actions = {
 			c.fire_rate_wait = c.fire_rate_wait - 6
 			current_reload_time = current_reload_time + 3
 			if reflecting then return end
-			local caster = GetUpdatedEntityID()
-			if SpellUseSouls(caster, 1) then
-				souls_used_count = souls_used_count + 1
+			if ActionUseSouls(1) then
 				local amt = 200
-				local comp_inv = EntityGetFirstComponentIncludingDisabled(caster, "Inventory2Component")
-				if comp_inv ~= nil then
-					local wand = ComponentGetValue2(comp_inv, "mActiveItem")
-					local comp = EntityGetFirstComponentIncludingDisabled(wand, "AbilityComponent")
-					if comp ~= nil then
-						local mana_max = ComponentGetValue2(comp, "mana_max")
-						amt = mana_max
-					end
+				local comp = EntityGetFirstComponentIncludingDisabled(souls_wand, "AbilityComponent")
+				if comp ~= nil then
+					local mana_max = ComponentGetValue2(comp, "mana_max")
+					amt = mana_max
 				end
 				mana = mana + amt
-			else
-				souls_not_enough = true
-    			souls_not_enough_count = souls_not_enough_count + 1
 			end
 			draw_actions(1, true)
 		end,
@@ -1200,9 +1057,7 @@ local new_actions = {
 			c.fire_rate_wait = c.fire_rate_wait + 30
 			current_reload_time = current_reload_time + 30
 			if reflecting then return end
-			local caster = GetUpdatedEntityID()
-			if SpellUseSouls(caster, 1) then
-				souls_used_count = souls_used_count + 1
+			if ActionUseSouls(1) then
 				local discarded_size = #discarded
 				if discarded_size > 0 then
 					for i, v in ipairs(discarded) do
@@ -1230,9 +1085,6 @@ local new_actions = {
 						end
 					end
 				end
-			else
-				souls_not_enough = true
-    			souls_not_enough_count = souls_not_enough_count + 1
 			end
 		end,
 	},
@@ -1253,12 +1105,8 @@ local new_actions = {
 			c.fire_rate_wait = c.fire_rate_wait + 48
 			current_reload_time = current_reload_time + 24
 			if reflecting then return end
-			local caster = GetUpdatedEntityID()
-			if SpellUseSpecificSouls(caster, {["worm"] = 1}) then
-				souls_used_count = souls_used_count + 1
+			if ActionUseSouls({["worm"] = 1}) then
 				c.extra_entities = c.extra_entities .. "mods/souls/files/entities/projectiles/soul_spell_worm/soul_spell_worm.xml,"
-			else
-				SoulsPrint("You do not have enough Worm souls for this. (1)", "say_not_enough")
 			end
 			draw_actions(1, true)
 		end,
@@ -1283,14 +1131,10 @@ local new_actions = {
 				c.damage_critical_chance = c.damage_critical_chance + 100
 				return 
 			end
-			local caster = GetUpdatedEntityID()
-			if SpellUseSpecificSouls(caster, {["mage"] = 1}) then
-				souls_used_count = souls_used_count + 1
+			if ActionUseSouls({["mage"] = 1}) then
 				c.damage_projectile_add = c.damage_projectile_add + 1
 				c.damage_critical_chance = c.damage_critical_chance + 100
 				c.extra_entities = c.extra_entities .. "mods/souls/files/entities/projectiles/soul_spell_mage/soul_spell_mage.xml,"
-			else
-				SoulsPrint("You do not have enough Mage souls for this. (1)", "say_not_enough")
 			end
 			draw_actions(1, true)
 		end,
@@ -1319,9 +1163,7 @@ local new_actions = {
 				end
 				return 
 			end
-			local caster = GetUpdatedEntityID()
-			if SpellUseSpecificSouls(caster, {["slimes"] = 10}) then
-				souls_used_count = souls_used_count + 10
+			if ActionUseSouls({["slimes"] = 10}) then
 				c.friendly_fire	= true
 				c.speed_multiplier = c.speed_multiplier * 0.2
 				c.lifetime_add = c.lifetime_add + 60
@@ -1329,8 +1171,6 @@ local new_actions = {
 					c.speed_multiplier = 0
 				end
 				c.extra_entities = c.extra_entities .. "mods/souls/files/entities/projectiles/soul_spell_slimes/soul_spell_slimes.xml,"
-			else
-				SoulsPrint("You do not have enough Slime souls for this. (10)", "say_not_enough")
 			end
 			draw_actions(1, true)
 		end,
@@ -1372,7 +1212,6 @@ local new_actions = {
 			local caster = GetUpdatedEntityID()
 			if EntityHasTag(caster, "player_unit") then
 				if SpellUseSpecificSouls(caster, {["fly"] = 3}) then
-					souls_used_count = souls_used_count + 3
 					local x, y = EntityGetTransform(caster)
 					local fly = EntityLoad("data/entities/animals/fly.xml", x, y - 3)
 				else
@@ -1399,21 +1238,15 @@ local new_actions = {
 			c.fire_rate_wait = c.fire_rate_wait + 60
 			current_reload_time = current_reload_time + 60
 			if reflecting then return end
-			local caster = GetUpdatedEntityID()
 			local soul_cost = 100
-			local x, y = EntityGetTransform(caster)
+			local x, y = EntityGetTransform(souls_caster)
 			local sentinels_near = EntityGetInRadiusWithTag(x, y - 5, 30, "souls_sentinel") or {}
 			if #sentinels_near == 0 then
-				if SpellUseSouls(caster, soul_cost) then
-					souls_used_count = souls_used_count + soul_cost
-					local x, y = EntityGetTransform(caster)
+				if ActionUseSouls(soul_cost) then
 					local sentinel = EntityLoad("mods/souls/files/entities/souls/sentinel/sentinel.xml", x, y - 24)
-				else
-					souls_not_enough = true
-	    			souls_not_enough_count = souls_not_enough_count + soul_cost
 				end
 			else
-				GamePrint("You are too close to another sentinel to do this.")
+				GamePrint("You are too close to another sentinel to do this")
 			end
 		end,
 	},

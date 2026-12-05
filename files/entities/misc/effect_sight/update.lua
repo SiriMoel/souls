@@ -6,9 +6,9 @@ local frames = ComponentGetValue2(gec, "frames")
 local life = frames/1200
 local radius = 500 * life
 local comp = EntityGetFirstComponent(this, "FogOfWarRemoverComponent")
-local comp2 = EntityGetFirstComponent(this, "LightComponent")
+--local comp2 = EntityGetFirstComponent(this, "LightComponent")
 ComponentSetValue2(comp, "radius", radius)
-ComponentSetValue2(comp2, "radius", radius)
+--ComponentSetValue2(comp2, "radius", radius)
 local x, y = EntityGetTransform(root)
  GameCreateSpriteForXFrames("mods/souls/files/entities/misc/effect_sight/seen_player.png", x, y - 6, true, 0, 0, 1, true)
 local targets = EntityGetInRadiusWithTag(x, y, radius, "homing_target") or {}

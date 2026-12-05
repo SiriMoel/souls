@@ -9,7 +9,7 @@ if #c == 0 then
     local success, soul = SpellUseSouls(player, 1)
     if success then
 
-        SoulsPrint("A " .. GameTextGetTranslatedOrNot(soul_names[soul]) .. " soul was consumed!", "say_consumed_soul")
+        SoulsPrint("1 soul was consumed", "say_used")
         local effect = LoadGameEffectEntityTo(root, "mods/souls/files/entities/projectiles/soul_focus/effect.xml")
         EntityAddComponent2(this, "SpriteComponent", {
             image_file = "mods/souls/files/soul_sprites/souls.xml",

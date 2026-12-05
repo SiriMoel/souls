@@ -21,7 +21,8 @@ end
 function SoulsPrint(text, setting)
     local settings = {
         ["say_soul"] = GlobalsGetValue("souls.say_soul", "true"),
-        ["say_consumed_soul"] = GlobalsGetValue("souls.say_consumed_soul", "true"),
+        ["say_used"] = GlobalsGetValue("souls.say_used", "true"),
+        --["say_consumed_soul"] = GlobalsGetValue("souls.say_consumed_soul", "true"),
         ["say_not_enough"] = GlobalsGetValue("souls.say_not_enough", "true"),
     }
     if setting ~= nil and settings[setting] ~= "true" then return end
@@ -261,7 +262,7 @@ end
 function AcquireManySouls(player)
     local souls = {}
     for _, soul in ipairs(soul_types) do
-        souls[soul] = 99
+        souls[soul] = 30
     end
     EditSoulCounts(souls, player)
 end

@@ -415,13 +415,21 @@ mod_settings = {
                 ui_fn = mod_setting_bool_souls,
             },
             {
+                id = "say_used",
+                ui_name = "Say souls used",
+                ui_description = "If you want to be told how many souls are consumed when you cast spells.",
+                value_default = true,
+                scope = MOD_SETTING_SCOPE_RUNTIME,
+                ui_fn = mod_setting_bool_souls,
+            },
+            --[[{
                 id = "say_consumed_soul",
                 ui_name = "Say consumed soul",
                 ui_description = "If you want to be told what souls you consume when using adaptive spells.",
                 value_default = true,
                 scope = MOD_SETTING_SCOPE_RUNTIME,
                 ui_fn = mod_setting_bool_souls,
-            },
+            },]]
             {
                 id = "say_not_enough",
                 ui_name = "Say not enough souls",
@@ -498,7 +506,7 @@ mod_settings = {
             },
             {
                 id = "enable_amphitheatre",
-                ui_name = "Amphitheatre",
+                ui_name = "Theatre",
                 ui_description = "This structure is used to challenge enemies for souls.",
                 value_default = true,
                 scope = MOD_SETTING_SCOPE_NEW_GAME,

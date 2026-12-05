@@ -27,7 +27,7 @@ if #targets > 0 then
         local soul = WandSoulType(wand)
         if soul_catalyst_products[soul] ~= nil then
             if SpellUseSpecificSouls(player, {[tostring(soul)]=1}) then
-                SoulsPrint("A " .. GameTextGetTranslatedOrNot(soul_names[soul]) .. " soul was consumed by the catalyst.", "say_consumed_soul")
+                SoulsPrint("A " .. GameTextGetTranslatedOrNot(soul_names[soul]) .. " soul was consumed by the catalyst", "say_used")
                 ConvertMaterialOnAreaInstantly(x-8, y-8, 16, 16, CellFactory_GetType("souls_soul_blood_1"), CellFactory_GetType(soul_catalyst_products[soul]), false, false)
                 EntityLoad("mods/souls/files/entities/misc/soul_blood_fx.xml", x, y)
             end

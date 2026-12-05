@@ -27,24 +27,23 @@ function souls_version_update(pos_x, pos_y)
 end
 
 function souls_update_settings_globals()
-    GlobalsSetValue("souls.collect_soul_from_entity", tostring(ModSettingGet("souls.collect_soul_from_entity")))
+    GlobalsSetValue("souls.souls_gui_key", tostring(ModSettingGet("souls.souls_gui_key")))
+    GlobalsSetValue("souls.souls_wand_key", tostring(ModSettingGet("souls.souls_wand_key")))
+
     GlobalsSetValue("souls.say_soul", tostring(ModSettingGet("souls.say_soul")))
     GlobalsSetValue("souls.say_consumed_soul", tostring(ModSettingGet("souls.say_consumed_soul")))
     GlobalsSetValue("souls.say_not_enough", tostring(ModSettingGet("souls.say_not_enough")))
-    GlobalsSetValue("souls.enable_soul_shops", tostring(ModSettingGet("souls.enable_soul_shops")))
-    GlobalsSetValue("souls.first_gui", tostring(ModSettingGet("souls.first_gui")))
+
     GlobalsSetValue("souls.total_boss", tostring(ModSettingGet("souls.total_boss")))
-    GlobalsSetValue("souls.hats", tostring(ModSettingGet("souls.hats")))
-    GlobalsSetValue("souls.souls_gui_key", tostring(ModSettingGet("souls.souls_gui_key")))
-    GlobalsSetValue("souls.souls_wand_key", tostring(ModSettingGet("souls.souls_wand_key")))
-    --GlobalsSetValue("souls.spell_spawn_chance_multiplier", tostring(ModSettingGet("souls.spell_spawn_chance_multiplier")))
-    GlobalsSetValue("souls.enable_enemies", tostring(ModSettingGet("souls.enable_enemies")))
-    --GlobalsSetValue("souls.enemy_puppet_master", tostring(ModSettingGet("souls.enemy_puppet_master")))
-    --GlobalsSetValue("souls.enemy_soul_angry", tostring(ModSettingGet("souls.enemy_soul_angry")))
-    --GlobalsSetValue("souls.enemy_soul_rogue", tostring(ModSettingGet("souls.enemy_soul_rogue")))
-    --GlobalsSetValue("souls.enemy_soul_eye", tostring(ModSettingGet("souls.enemy_soul_eye")))
-    GlobalsSetValue("souls.enable_hauntings", tostring(ModSettingGet("souls.enable_hauntings")))
     GlobalsSetValue("souls.animated_souls", tostring(ModSettingGet("souls.animated_souls")))
+    GlobalsSetValue("souls.hats", tostring(ModSettingGet("souls.hats")))
+    GlobalsSetValue("souls.first_gui", tostring(ModSettingGet("souls.first_gui")))
+
+    GlobalsSetValue("souls.enable_enemies", tostring(ModSettingGet("souls.enable_enemies")))
+    GlobalsSetValue("souls.enable_hauntings", tostring(ModSettingGet("souls.enable_hauntings")))
+
+    GlobalsSetValue("souls.collect_soul_from_entity", tostring(ModSettingGet("souls.collect_soul_from_entity")))
+    GlobalsSetValue("souls.enable_soul_shops", tostring(ModSettingGet("souls.enable_soul_shops")))
 end
 
 --ModMagicNumbersFileAdd("mods/souls/files/magic_numbers.xml")
@@ -128,10 +127,9 @@ if ModSettingGet("souls.enable_enemies") == true then
         },
     }
     for _, v in ipairs(enemies) do
-        --[[if v.func_enabled() == true then
+        if v.func_enabled() == true then
             v.func_add()
-        end]]
-        v.func_add()
+        end
     end
 end
 

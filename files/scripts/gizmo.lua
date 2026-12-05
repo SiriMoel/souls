@@ -108,16 +108,15 @@ local fix_souls = {
 }
 for _, v in ipairs(fix_souls) do
     for content in nxml.edit_file(v.path) do
-            if v.soul == "no" then
-                content:set("tags", content:get("tags") .. ",souls_soulless")
-            else
-                content:create_children({ VariableStorageComponent = {
-        		    _tags = "souls_force_soul_type",
-		            name = "souls_force_soul_type",
-		            value_string = v.soul
-    	        }}
-            end
-        ) 
+        if v.soul == "no" then
+            content:set("tags", content:get("tags") .. ",souls_soulless")
+        else
+            content:create_children({ VariableStorageComponent = {
+        	    _tags = "souls_force_soul_type",
+		        name = "souls_force_soul_type",
+		        value_string = v.soul
+    	    }})
+        end
     end
 end
 

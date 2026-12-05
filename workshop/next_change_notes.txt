@@ -11,8 +11,8 @@ NEW
 CHANGED/FIXED
 - Updated enemy settings (and reimplemented on/off for each enemy)
 - Increased max tome upgrade soul cost (42 -> 50)
-- Nukkejenmestari (Souls enemy) will drop void souls
-- Buffed Magegun (spell) and reduced its mage soul cost (2 -> 1)
+- Nukkejenmestari (enemy) will drop void souls
+- Updated Magegun (spell) and reduced its mage soul cost (2 -> 1)
 
 INTERNAL
 - 'souls_soulless' entity tag

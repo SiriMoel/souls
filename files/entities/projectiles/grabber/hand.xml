@@ -2,7 +2,7 @@
 
     <VelocityComponent
 		gravity_y="0"
-		air_friction="0.1"
+		air_friction="-0.2"
 		terminal_velocity="300" 
 		displace_liquid="0"
 		liquid_drag="0"

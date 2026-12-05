@@ -1,7 +1,7 @@
 dofile_once("mods/souls/files/scripts/souls.lua")
 
 local new_actions = {
-	{
+	--[[{
 		id = "HAX", -- DONT FORGET TO COMMENT THIS!!!
 		name = "cheating!",
 		description = "cheating!",
@@ -18,7 +18,7 @@ local new_actions = {
 			--EditSoulCounts({["orcs"] = 1}, caster)
 			AcquireManySouls(caster)
 		end,
-	},
+	},]]
 	{
 		id = "REAPING_SHOT",
 		name = "$action_souls_reaping_shot",
@@ -910,7 +910,7 @@ local new_actions = {
 		spawn_level = "3,4,5,6,10",
 		spawn_probability = "0.3,0.3,0.4,0.5,0.2",
 		price = 140,
-		mana = 30,
+		mana = 70,
 		ai_never_uses = true,
 		action = function()
 			c.fire_rate_wait = c.fire_rate_wait + 30
@@ -920,7 +920,7 @@ local new_actions = {
 				souls_used_count = souls_used_count + 1
 				local chance = souls_used_count * 9
 				if souls_not_enough then chance = 0 end
-				if Random(1, 100) <= chance then -- do i need to SetRandomSeed() ?
+				if Random(1, 100) <= chance then
 					local amt = SoulCount("total_boss", caster)
 					c.damage_projectile_add = c.damage_projectile_add + 0.04 * amt
 					c.extra_entities = c.extra_entities .. "mods/souls/files/entities/projectiles/resonate/entity.xml,"
@@ -1106,7 +1106,7 @@ local new_actions = {
 		spawn_level = "3,4,5,6",
 		spawn_probability = "0.1,0.3,0.3,0.3",
 		price = 160,
-		mana = 55,
+		mana = 30,
 		ai_never_uses = true,
 		action = function()
 			c.fire_rate_wait = c.fire_rate_wait + 15

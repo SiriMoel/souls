@@ -5,19 +5,21 @@ souls_wand = nil
 souls_wand_type = nil
 souls_divine = false
 souls_is_tome = false
-
 souls_counts = nil
 souls_used = {total = 0}
 souls_missing = {total = 0}
 
 function SoulsBeginShot()
     souls_caster = GetUpdatedEntityID()
-    if not EntityHasTag(souls_caster, "player_unit") then return end
 
-    souls_counts = SoulCounts(souls_caster)
+    if EntityHasTag(souls_caster, "player_unit") then
+        souls_counts = SoulCounts(souls_caster)
+        souls_divine = EntityHasTag(souls_caster, "souls_divine")
+    end
+
     souls_used = {total = 0}
     souls_missing = {total = 0}
-    
+
     local comp = EntityGetFirstComponentIncludingDisabled(souls_caster, "Inventory2Component")
     if comp ~= nil then
         local wand = ComponentGetValue2(comp, "mActiveItem")
@@ -25,15 +27,16 @@ function SoulsBeginShot()
         souls_wand_type = WandSoulType(wand)
         souls_is_tome = EntityHasTag(wand, "soul_tome")
     end
-
-    souls_divine = EntityHasTag(souls_caster, "souls_divine")
 end
 
 function SoulsEndShot()
+    if not EntityHasTag(souls_caster, "player_unit") then return end
+
     if souls_missing["total"] > 0 then
         local text = (souls_missing["total"] ~= 1 and "You are " .. souls_missing["total"] .. " souls short for this") or "You are " .. souls_missing["total"] .. " soul short for this"
         SoulsPrint(text, "say_not_enough")
     end
+    
     if souls_used["total"] > 0 then
         local comp_used = EntityGetFirstComponentIncludingDisabled(souls_caster, "VariableStorageComponent", "souls_used_total")
         if comp_used ~= nil then
@@ -44,14 +47,20 @@ function SoulsEndShot()
         if not souls_divine then
             local text = (souls_used["total"] ~= 1 and souls_used["total"] .. " souls were consumed") or souls_used["total"] .. " soul was consumed"
             SoulsPrint(text, "say_used")
-            souls_used["total"] = nil
-            EditSoulCounts(souls_used, souls_caster)
+            local to_use = {}
+            for k, v in pairs(souls_used) do
+                if tostring(k) ~= "total" then
+                    to_use[tostring(k)] = v
+                end
+            end
+            EditSoulCounts(to_use, souls_caster)
         end
     end
 end
 
 function ActionUseSouls(to_use)
-    local function check_enough(st, amt)
+    local function check_enough(st, amt, update_missing)
+        if update_missing == nil then update_missing = true end
         if souls_divine then amt = 0 end
         souls_used[st] = souls_used[st] or 0
         if souls_counts[st] + souls_used[st] >= amt then
@@ -59,9 +68,11 @@ function ActionUseSouls(to_use)
             souls_used["total"] = souls_used["total"] + amt
             return true
         else
-            local amt_missing = math.abs(souls_counts[st] + souls_used[st] - amt)
-            souls_missing[st] = (souls_missing[st] or 0) + amt_missing
-            souls_missing["total"] = souls_missing["total"] + amt_missing
+            if update_missing then
+                local amt_missing = -1 * math.min(souls_counts[st] + souls_used[st] - amt, 0)
+                souls_missing[st] = (souls_missing[st] or 0) + amt_missing
+                souls_missing["total"] = souls_missing["total"] + amt_missing
+            end
             return false
         end
     end
@@ -75,14 +86,14 @@ function ActionUseSouls(to_use)
         return ok
     else
         if souls_wand_type == "any" then
-            if souls_counts["total"] >= to_use then
+            if souls_counts["total"] - souls_used["total"] >= to_use then
                 local used_type = nil
                 local check = 0
                 while check < to_use do
                     for k, v in pairs(souls_counts) do
                         local c_st = tostring(k)
                         if c_st ~= "total" and c_st ~= "total_boss" and c_st ~= "boss" then
-                            local checked = check_enough(c_st, 1)
+                            local checked = check_enough(c_st, 1, false)
                             if checked then
                                 check = check + 1
                                 if to_use == 1 then
@@ -95,6 +106,7 @@ function ActionUseSouls(to_use)
                 end
                 return true, used_type
             else
+                souls_missing["total"] = souls_missing["total"] - (souls_counts["total"] - to_use)
                 return false
             end
         else
@@ -103,11 +115,14 @@ function ActionUseSouls(to_use)
     end
 end
 
-local draw_shot_old = draw_shot
-function draw_shot(...)
+local _start_shot_old = _start_shot
+function _start_shot(...)
+    _start_shot_old(...)
     SoulsBeginShot()
+end
 
-    draw_shot_old(...)
-
+local _draw_actions_for_shot_old = _draw_actions_for_shot
+function _draw_actions_for_shot(...)
+    _draw_actions_for_shot_old(...)
     SoulsEndShot()
 end

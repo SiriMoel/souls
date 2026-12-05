@@ -1,7 +1,7 @@
 dofile_once("mods/souls/files/scripts/souls.lua")
 
 local new_actions = {
-	{
+	--[[{
 		id = "HAX", -- DONT FORGET TO COMMENT THIS!!!
 		name = "cheating!",
 		description = "cheating!",
@@ -18,7 +18,7 @@ local new_actions = {
 			--EditSoulCounts({["orcs"] = 1}, caster)
 			AcquireManySouls(caster)
 		end,
-	},
+	},]]
 	{
 		id = "REAPING_SHOT",
 		name = "$action_souls_reaping_shot",
@@ -953,8 +953,14 @@ local new_actions = {
 			local rec = check_recursion(spell, recursion_level)
 			if spell ~= nil and rec > -1 then
 				local cost = 0
-				if spell.max_uses ~= nil then
-					cost = math.floor(3 * (1 - (spell.uses_remaining / spell.max_uses)))
+				for i = 1, #actions do
+					local a = actions[i]
+					if a.id == spell.id then
+						if a.max_uses ~= nil then
+							cost = math.floor(3 * (1 - (spell.uses_remaining / a.max_uses)))
+						end
+						break
+					end
 				end
 				if ActionUseSouls(cost) then
 					spell.action(rec)

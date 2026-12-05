@@ -408,7 +408,7 @@ mod_settings = {
         settings = {
             {
                 id = "say_soul",
-                ui_name = "Say acquired soul",
+                ui_name = "Acquired souls",
                 ui_description = "If you want to be told what souls you acquire.",
                 value_default = true,
                 scope = MOD_SETTING_SCOPE_RUNTIME,
@@ -416,7 +416,7 @@ mod_settings = {
             },
             {
                 id = "say_used",
-                ui_name = "Say souls used",
+                ui_name = "Souls used",
                 ui_description = "If you want to be told how many souls are consumed when you cast spells.",
                 value_default = true,
                 scope = MOD_SETTING_SCOPE_RUNTIME,
@@ -432,7 +432,7 @@ mod_settings = {
             },]]
             {
                 id = "say_not_enough",
-                ui_name = "Say not enough souls",
+                ui_name = "Not enough souls",
                 ui_description = "If you want to be told when you don't have enough souls when casting spells.",
                 value_default = true,
                 scope = MOD_SETTING_SCOPE_RUNTIME,

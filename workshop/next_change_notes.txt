@@ -5,6 +5,8 @@ NEW
 
 CHANGED/FIXED
 - Updated Boss soul sprite
+- Fixed Soul Copy (spell) not consuming souls
+- Fixed trigger spells consuming souls weirdly
 
 INTERNAL
-- ???
+- ActionUseSouls() for spell action functions

@@ -79,7 +79,7 @@ function TheatreGuiUpdate(player)
             local soul = p[1]
             local price = p[2]
             if shifts[soul] ~= nil then soul = shifts[soul] end
-            GuiImage(theatre_gui, get_gui_id(), c_pos.x - 7, c_pos.y + 50 + 17 * ii, "mods/souls/files/soul_sprites/souls.xml", 1, 1.5, 1.5, 0, GUI_RECT_ANIMATION_PLAYBACK.Loop, soul .. "_a")
+            GuiImage(theatre_gui, get_gui_id(), c_pos.x - 7, c_pos.y + 50 + 17 * ii, "mods/souls/files/soul_sprites/souls.xml", 1, 1.5, 1.5, 0, GUI_RECT_ANIMATION_PLAYBACK.Loop, soul)
             local price_text = "x" .. tostring(price)
             local text_x = c_pos.x + 9
             local text_y = c_pos.y + 52 + 17 * ii

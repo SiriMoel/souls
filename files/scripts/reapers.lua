@@ -71,4 +71,19 @@ souls_reapers = {
         end
         return soul_count, souls 
     end,
+    big = function(entity, reapers, comp_name, comp_amt, soul_count, souls)
+        local boss_count = SoulCount("boss")
+        if boss_count > 0 then
+            local count = 0
+            local x, y = EntityGetTransform(entity)
+            for i = 1, boss_count do
+                SetRandomSeed(x + entity + i, y)
+                if Random(1, 25) == 1 then
+                    count = count + 1
+                end
+            end
+            soul_count = soul_count + count
+        end
+        return soul_count, souls 
+    end,
 }

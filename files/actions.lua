@@ -40,14 +40,14 @@ local new_actions = {
 		name = "$action_souls_random_reap",
 		description = "$actiondesc_souls_random_reap",
 		sprite = "mods/souls/files/ui_gfx/gun_actions/random_reap.png",
-		related_extra_entities = {"mods/souls/files/entities/projectiles/random_reap/reaping_shot.xml"},
+		related_extra_entities = {"mods/souls/files/entities/projectiles/reap_random.xml"},
 		type = ACTION_TYPE_MODIFIER,
 		spawn_level = "3,4,5,6",
 		spawn_probability = "0.4,0.4,0.5,0.5",
 		price = 100,
 		mana = 35,
 		action = function()
-			c.extra_entities = c.extra_entities .. "mods/souls/files/entities/projectiles/random_reap/reaping_shot.xml,"
+			c.extra_entities = c.extra_entities .. "mods/souls/files/entities/projectiles/reap_random.xml,"
 			draw_actions(1, true)
 		end,
 	},
@@ -56,14 +56,14 @@ local new_actions = {
 		name = "$action_souls_souldos",
 		description = "$actiondesc_souls_souldos",
 		sprite = "mods/souls/files/ui_gfx/gun_actions/souldos.png",
-		related_extra_entities = {"mods/souls/files/entities/projectiles/souldos/reaping_shot.xml"},
+		related_extra_entities = {"mods/souls/files/entities/projectiles/reap_souldos.xml"},
 		type = ACTION_TYPE_MODIFIER,
 		spawn_level = "4,5,6,10",
 		spawn_probability = "0.4,0.5,0.5,0.6",
 		price = 200,
 		mana = 20,
 		action = function()
-			c.extra_entities = c.extra_entities .. "mods/souls/files/entities/projectiles/souldos/reaping_shot.xml,"
+			c.extra_entities = c.extra_entities .. "mods/souls/files/entities/projectiles/reap_souldos.xml,"
 			draw_actions(1, true)
 		end,
 	},
@@ -72,14 +72,14 @@ local new_actions = {
 		name = "$action_souls_reap_from_fire",
 		description = "$actiondesc_souls_reap_from_fire",
 		sprite = "mods/souls/files/ui_gfx/gun_actions/reap_from_fire.png",
-		related_extra_entities = {"mods/souls/files/entities/projectiles/reap_from_fire/reaping_shot.xml"},
+		related_extra_entities = {"mods/souls/files/entities/projectiles/reap_from_fire.xml"},
 		type = ACTION_TYPE_MODIFIER,
 		spawn_level = "3,4,5,6",
 		spawn_probability = "0.2,0.3,0.3,0.1",
 		price = 80,
 		mana = 5,
 		action = function()
-			c.extra_entities = c.extra_entities .. "mods/souls/files/entities/projectiles/reap_from_fire/reaping_shot.xml,"
+			c.extra_entities = c.extra_entities .. "mods/souls/files/entities/projectiles/reap_from_fire.xml,"
 			draw_actions(1, true)
 		end,
 	},
@@ -88,7 +88,7 @@ local new_actions = {
 		name = "$action_souls_necronomical_reap",
 		description = "$actiondesc_souls_necronomical_reap",
 		sprite = "mods/souls/files/ui_gfx/gun_actions/necronomical_reap.png",
-		related_extra_entities = {"mods/souls/files/entities/projectiles/necronomical_reap/entity.xml"},
+		related_extra_entities = {"mods/souls/files/entities/projectiles/reap_necronomical.xml"},
 		spawn_requires_flag = "souls_banshee_slain",
 		type = ACTION_TYPE_MODIFIER,
 		spawn_level  = "3,4,5",
@@ -98,7 +98,7 @@ local new_actions = {
 		action = function()
 			c.damage_projectile_add = c.damage_projectile_add - 0.04
 			current_reload_time = current_reload_time - 3
-			c.extra_entities = c.extra_entities .. "mods/souls/files/entities/projectiles/necronomical_reap/entity.xml,"
+			c.extra_entities = c.extra_entities .. "mods/souls/files/entities/projectiles/reap_necronomical.xml,"
 			draw_actions(1, true)
 		end,
 	},
@@ -107,7 +107,7 @@ local new_actions = {
 		name = "$action_souls_echoreap",
 		description = "$actiondesc_souls_echoreap",
 		sprite = "mods/souls/files/ui_gfx/gun_actions/echoreap.png",
-		related_extra_entities = {"mods/souls/files/entities/projectiles/echoreap/entity.xml"},
+		related_extra_entities = {"mods/souls/files/entities/projectiles/reap_echo.xml"},
 		spawn_requires_flag = "souls_banshee_slain",
 		type = ACTION_TYPE_MODIFIER,
 		spawn_level  = "3,4,5",
@@ -116,7 +116,7 @@ local new_actions = {
 		mana = 6,
 		action = function()
 			c.fire_rate_wait = c.fire_rate_wait - 3
-			c.extra_entities = c.extra_entities .. "mods/souls/files/entities/projectiles/echoreap/entity.xml,"
+			c.extra_entities = c.extra_entities .. "mods/souls/files/entities/projectiles/reap_echo.xml,"
 			draw_actions(1, true)
 		end,
 	},
@@ -125,7 +125,7 @@ local new_actions = {
 		name = "$action_souls_reap_slimy",
 		description = "$actiondesc_souls_reap_slimy",
 		sprite = "mods/souls/files/ui_gfx/gun_actions/reap_slimy.png",
-		related_extra_entities = {"mods/souls/files/entities/projectiles/reap_slimy/entity.xml"},
+		related_extra_entities = {"mods/souls/files/entities/projectiles/reap_slimy.xml"},
 		spawn_requires_flag = "souls_banshee_slain",
 		type = ACTION_TYPE_MODIFIER,
 		spawn_level  = "3,4,5",
@@ -134,7 +134,26 @@ local new_actions = {
 		mana = 50,
 		action = function()
 			c.fire_rate_wait = c.fire_rate_wait + 9
-			c.extra_entities = c.extra_entities .. "mods/souls/files/entities/projectiles/reap_slimy/entity.xml,"
+			c.extra_entities = c.extra_entities .. "mods/souls/files/entities/projectiles/reap_slimy.xml,"
+			draw_actions(1, true)
+		end,
+	},
+	{
+		id = "REAP_BIG",
+		name = "$action_souls_reap_big",
+		description = "$actiondesc_souls_reap_big",
+		sprite = "mods/souls/files/ui_gfx/gun_actions/reap_big.png",
+		related_extra_entities = {"mods/souls/files/entities/projectiles/reap_big.xml"},
+		spawn_requires_flag = "souls_banshee_slain", -- or souls_sotd_quest_done ?
+		type = ACTION_TYPE_MODIFIER,
+		spawn_level  = "5,6,10",
+		spawn_probability = "0.1,0.1,0.2",
+		price = 160,
+		mana = 110,
+		custom_xml_file = "mods/souls/files/entities/misc/card_reap_big.xml",
+		action = function()
+			c.fire_rate_wait = c.fire_rate_wait + 30
+			c.extra_entities = c.extra_entities .. "mods/souls/files/entities/projectiles/reap_big.xml,"
 			draw_actions(1, true)
 		end,
 	},

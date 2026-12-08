@@ -5,7 +5,7 @@ Spells added by this mod have different effects depending on what type of soul y
 
 [img]https://i.imgur.com/WLavCLC.png[/img]
 
-[b]45[/b] spells
+[b]46[/b] spells
 [b]4[/b] perks
 [b]10+[/b] items
 [b]8[/b] enemies
@@ -35,4 +35,3 @@ Discord: https://discord.gg/FKaRA9HMUq
 Github: https://github.com/SiriMoel/souls
 
 [img]https://i.imgur.com/7MNdeHB.png[/img]
-(ignore how bad the quality is on the gifs, steams weird)

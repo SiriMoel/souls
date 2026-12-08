@@ -1,4 +1,4 @@
-<Entity tags="enemy,mortal,hittable,homing_target,glue_NOT" name="$animal_souls_haunting">
+<Entity tags="enemy,mortal,hittable,homing_target,glue_NOT,polymorphable_NOT" name="$animal_souls_haunting">
 
     <DamageModelComponent 
 		hp="0.4" 

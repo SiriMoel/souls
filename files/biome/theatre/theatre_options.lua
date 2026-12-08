@@ -1,8 +1,8 @@
 theatre_options = {
     {
         id = "normal",
-        name = "The Usual", -- idk
-        icon = "mods/souls/files/biome/theatre/gui/icon.png",
+        name = "Song & Dance",
+        icon = "mods/souls/files/biome/theatre/gui/icon_1.png",
         unlocked = function() 
             return true
         end,
@@ -21,7 +21,7 @@ theatre_options = {
     {
         id = "grand",
         name = "Grand Performance",
-        icon = "mods/souls/files/biome/theatre/gui/icon.png",
+        icon = "mods/souls/files/biome/theatre/gui/icon_2.png",
         unlocked = function() 
             return true
         end,
@@ -41,7 +41,7 @@ theatre_options = {
     {
         id = "finale",
         name = "Finale",
-        icon = "mods/souls/files/biome/theatre/gui/icon.png",
+        icon = "mods/souls/files/biome/theatre/gui/icon_3.png",
         unlocked = function() 
             return true
         end,

@@ -47,6 +47,14 @@ function souls_update_settings_globals()
     GlobalsSetValue("souls.enable_soul_shops", tostring(ModSettingGet("souls.enable_soul_shops")))
 end
 
+function souls_init_globals()
+    GlobalsSetValue("souls.amphitheatre_enemy_count", "10")
+    GlobalsSetValue("souls.bosses_revived", "0")
+    GlobalsSetValue("souls.hauntings_killed", "0")
+    GlobalsSetValue("souls.shifted_frame", "0")
+    GlobalsSetValue("souls.free_tome_upgrades", "0")
+end
+
 --ModMagicNumbersFileAdd("mods/souls/files/magic_numbers.xml")
 ModMaterialsFileAdd("mods/souls/files/materials.xml")
 ModMaterialsFileAdd("mods/souls/files/reactions.xml")
@@ -156,14 +164,6 @@ if translations ~= nil then
 	end
 	ModTextFileSetContent("data/translations/common.csv", translations)
 end
-
--- idk???
---[[local content = ModTextFileGetContent("data/biome/_biomes_all.xml")
-local xml = nxml.parse(content)
-xml:add_children(nxml.parse_many[[
-    <Biome height_index="0" color="ff3fe2df" biome_filename="mods/souls/files/biome/soulbiome/biome.xml" />
-)
-ModTextFileSetContent("data/biome/_biomes_all.xml", tostring(xml))]]
 
 -- pixel scenes (thanks graham)
 local function add_scene(table)
@@ -290,12 +290,8 @@ function OnPlayerSpawned(player)
     SoulsInit(player)
 
     souls_update_settings_globals()
-
-    GlobalsSetValue("souls.amphitheatre_enemy_count", "10")
-    GlobalsSetValue("souls.bosses_revived", "0")
-    GlobalsSetValue("souls.hauntings_killed", "0")
-    GlobalsSetValue("souls.shifted_frame", "0")
-    GlobalsSetValue("souls.free_tome_upgrades", "0")
+    
+    souls_init_globals()
     
     EntityAddComponent2(player, "LuaComponent", {
         script_damage_about_to_be_received = "mods/souls/files/scripts/player_damage_handler.lua",

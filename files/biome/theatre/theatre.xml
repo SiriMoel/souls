@@ -18,4 +18,9 @@
         remove_after_executed="1"
     ></LuaComponent>
 
+	<LuaComponent
+		script_source_file="mods/souls/files/biome/theatre/theatre_check.lua"
+		execute_every_n_frame="10"
+	></LuaComponent>
+
 </Entity>

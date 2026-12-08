@@ -20,63 +20,45 @@ function begin(theatre, machine, c_i)
         return e
     end
 
-    local function enemy_init(e, hp_mult)
-        EntityAddTag(e, "souls_soulless")
-        -- update genome
-        local comps = EntityGetComponentIncludingDisabled(e, "DamageModelComponent") or {}
-        if #comps > 0 then
-            for i, comp in ipairs(comps) do
-                local max_hp = ComponentGetValue2(comp, "max_hp")
-                local hp = ComponentGetValue2(comp, "hp")
-                max_hp = max_hp * hp_mult
-                hp = hp * hp_mult
-                ComponentSetValue2(comp, "max_hp", max_hp)
-                ComponentSetValue2(comp, "hp", hp)
-            end
-        end
-        -- set souls force soul type comp (if it exists)?
-        -- add death script
-        -- add other things ??? (attacks? damage handler?)
-    end
+    local enemies = {}
 
-    local enemy_count = 0
     if c.enemies.weak ~= nil then
-        local count = c.enemies.weak
-        enemy_count = enemy_count + count
         for i = 1, count do
             SetRandomSeed(x + frame + i, y)
-
             local e = pick_enemy(theatre_enemies_weak)
-            enemy_init(e, 2.2)
+            table.insert(enemies, {e, 2.2})
         end
     end
 
     if c.enemies.strong ~= nil then
-        local count = c.enemies.strong
-        enemy_count = enemy_count + count
         for i = 1, count do
             SetRandomSeed(x + frame + i, y)
-
             local e = pick_enemy(theatre_enemies_strong)
-            enemy_init(e, 2.5)
+            table.insert(enemies, {e, 2.5})
         end
     end
 
     if c.enemies.boss ~= nil then
-        local count = c.enemies.boss
-        enemy_count = enemy_count + count
         for i = 1, count do
             SetRandomSeed(x + frame + i, y)
-
             local e = pick_enemy(theatre_enemies_boss)
-            enemy_init(e, 1.7)
+            table.insert(enemies, {e, 1.7})
         end
     end
 
-    -- set theatre enemy comp
-    
-    -- load spawner entity
+    local comp_enemies = EntityGetFirstComponentIncludingDisabled(theatre, "VariableStorageComponent", "enemies")
+    if comp_enemies ~= nil then
+        ComponentSetValue2(comp_enemies, "value_int", #enemies)
+    end
 
+    local spawner = EntityLoad("mods/souls/files/biome/theatre/spawner.xml", x, y)
+    for i, v in ipairs(enemies) do
+        EntityAddComponent2(spawner, "VariableStorageComponent", {
+            _tags = "theatre_enemy",
+            value_string = v[1],
+            value_float = v[2]
+        })
+    end
 end
 
 return begin

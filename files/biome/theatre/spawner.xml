@@ -1,0 +1,9 @@
+<Entity>
+
+    <LuaComponent
+        script_source_file="mods/souls/files/biome/theatre/spawner_update.lua"
+        execute_every_n_frame="8"
+        execute_on_added="0"
+    ></LuaComponent>
+
+</Entity>

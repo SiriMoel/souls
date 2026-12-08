@@ -8,6 +8,7 @@ CHANGED/FIXED
 - Fixed Soul Copy (spell) not consuming souls
 - Fixed trigger spells consuming souls weirdly
 - Fixed Hauntings being able to be polymorphed
+- Renamed Whisp souls to Fairy souls (Apotheosis)
 
 INTERNAL
 - ActionUseSouls() for spell action functions

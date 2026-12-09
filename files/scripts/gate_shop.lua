@@ -117,7 +117,7 @@ gate_shop_items = {
         end,
     },
     {
-        id = "reaping_spell",
+        id = "reaping_spell", -- not souldos or big reap
         spell = true,
         price = {
             {GateSouls.USUAL, {6, 18}},

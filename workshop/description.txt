@@ -3,7 +3,7 @@
 This mod adds the ability to collect and use the souls of enemies for your spells.
 Spells added by this mod have different effects depending on what type of soul you use to cast them.
 
-[img]https://i.imgur.com/WLavCLC.png[/img]
+[img]https://i.imgur.com/7mTRbC0.png[/img]
 
 [b]46[/b] spells
 [b]4[/b] perks

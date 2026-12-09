@@ -5,6 +5,7 @@ NEW
 
 CHANGED/FIXED
 - Updated Boss soul sprite
+- Animated soul sprites for Slime, Worm, and Ghost
 - Fixed Soul Copy (spell) not consuming souls
 - Fixed trigger spells consuming souls weirdly
 - Fixed Hauntings being able to be polymorphed

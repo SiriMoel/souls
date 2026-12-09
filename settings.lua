@@ -506,7 +506,7 @@ mod_settings = {
             },
             {
                 id = "enable_amphitheatre",
-                ui_name = "Theatre",
+                ui_name = "Amphitheatre",
                 ui_description = "This structure is used to challenge enemies for souls.",
                 value_default = true,
                 scope = MOD_SETTING_SCOPE_NEW_GAME,

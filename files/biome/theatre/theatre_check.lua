@@ -11,11 +11,14 @@ if comp_c ~= nil and comp_e ~= nil then
     if challenge ~= 0 and enemies <= 0 then
         SoulsPrintImportant("Challenge defeated!", "NYI", "void")
         ComponentSetValue2(comp_c, "value_int", 0)
+        ComponentSetValue2(comp_e, "value_int", 0)
         
         local x, y = EntityGetTransform(this)
 
         LoadPixelScene("mods/souls/files/biome/theatre/scene.png", "mods/souls/files/biome/theatre/visual.png", x-256, y-256, "", true)
 
-        -- load chest
+        local chest = EntityLoad("mods/souls/files/entities/items/theatre_chest/chest.xml", x, y - 15)
+        local comp_chest = EntityGetFirstComponentIncludingDisabled(chest, "VariableStorageComponent", "theatre_challenge")
+        ComponentSetValue2(comp_chest, "value_int", challenge)
     end
 end

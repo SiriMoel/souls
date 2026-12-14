@@ -327,6 +327,26 @@ function SoulsDeath(this, entity_thats_responsible)
     end
 end
 
+function SpawnSoulEntity(soul, x, y)
+    local path = "mods/souls/files/entities/souls/" .. soul .. ".xml"
+    local using_base = false
+    if ModTextFileGetContent(path) == nil then
+        path = "mods/souls/files/entities/souls/base_soul_entity.xml"
+        using_base = true
+    end
+    local entity_soul = EntityLoad(path, x, y)
+    if using_base then
+        local comp_sprite = EntityGetFirstComponentIncludingDisabled(entity_soul, "SpriteComponent")
+        ComponentSetValue2(comp_sprite, "rect_animation", soul .. "_a")
+        EntityRefreshSprite(entity_soul, comp_sprite)
+        local comp_soul = EntityGetFirstComponentIncludingDisabled(entity_soul, "VariableStorageComponent", "soul")
+        ComponentSetValue2(comp_soul, "value_string", soul)
+        local comp_part = EntityGetFirstComponentIncludingDisabled(entity_soul, "ParticleEmitterComponent")
+        ComponentSetValue2(comp_part, "emitted_material_name", soul_sparks[soul])
+    end
+    return entity_soul
+end
+
 function DontFearTheReaper(souls, entity)
     local player = EntityGetWithTag("player_unit")[1]
 
@@ -355,22 +375,7 @@ function DontFearTheReaper(souls, entity)
             for i = 1, amt do
                 local soul_x = x + Random(-dist, dist)
                 local soul_y = y + Random(-dist, 0)
-                local path = "mods/souls/files/entities/souls/" .. soul .. ".xml"
-                local using_base = false
-                if ModTextFileGetContent(path) == nil then
-                    path = "mods/souls/files/entities/souls/base_soul_entity.xml"
-                    using_base = true
-                end
-                local entity_soul = EntityLoad(path, soul_x, soul_y)
-                if using_base then
-                    local comp_sprite = EntityGetFirstComponentIncludingDisabled(entity_soul, "SpriteComponent")
-                    ComponentSetValue2(comp_sprite, "rect_animation", soul .. "_a")
-                    EntityRefreshSprite(entity_soul, comp_sprite)
-                    local comp_soul = EntityGetFirstComponentIncludingDisabled(entity_soul, "VariableStorageComponent", "soul")
-                    ComponentSetValue2(comp_soul, "value_string", soul)
-                    local comp_part = EntityGetFirstComponentIncludingDisabled(entity_soul, "ParticleEmitterComponent")
-                    ComponentSetValue2(comp_part, "emitted_material_name", soul_sparks[soul])
-                end
+                SpawnSoulEntity(soul, soul_x, soul_y)
             end
         end
     else

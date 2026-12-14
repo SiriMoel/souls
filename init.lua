@@ -1,4 +1,4 @@
-SOULS_VERSION = 6.03 -- update mod.xml, also settings.lua for the version after major updates
+SOULS_VERSION = 6.04 -- update mod.xml, also settings.lua for the version after major updates
 SOULS_SET_VERSION = true
 SOULS_FORCE_VERSION = nil
 
@@ -199,14 +199,14 @@ local possible_scenes = {
         scene = {-1144, -455, "mods/souls/files/biome/soulplace/sign.xml", false},
         func = function() return ModSettingGet("souls.enable_soulplace") end,
     },
-    { -- this is the old one
+    --[[{ -- this is the old one
         scene = {-270, 18100, "mods/souls/files/biome/amphitheatre/amphitheatre.xml", false},
         func = function() return ModSettingGet("souls.enable_amphitheatre") end,
-    },
-    --[[{ -- this is the new one
+    },]]
+    { -- this is the new one
         scene = {-270, 18100, "mods/souls/files/biome/theatre/theatre.xml", false},
         func = function() return ModSettingGet("souls.enable_amphitheatre") end,
-    },]]
+    },
     {
         scene = {0, 19500, "mods/souls/files/biome/soulshop/soulshop.xml", true},
         func = function() return ModSettingGet("souls.enable_shop_structure") end,

@@ -5,7 +5,7 @@ Spells added by this mod have different effects depending on what type of soul y
 
 [img]https://i.imgur.com/7mTRbC0.png[/img]
 
-[b]46[/b] spells
+[b]47[/b] spells
 [b]4[/b] perks
 [b]10+[/b] items
 [b]8[/b] enemies

@@ -26,7 +26,14 @@ function begin(theatre, machine, c_i)
         for i = 1, count do
             SetRandomSeed(x + frame + i, y)
             local e = pick_enemy(theatre_enemies_weak)
-            table.insert(enemies, {e, 2.2})
+            local hp_mult = 2.2
+            if e.count ~= nil then
+                for i = 1, count do
+                    table.insert(enemies, {e.path, hp_mult})
+                end
+            else
+                table.insert(enemies, {e.path, hp_mult})
+            end
         end
     end
 
@@ -34,7 +41,14 @@ function begin(theatre, machine, c_i)
         for i = 1, count do
             SetRandomSeed(x + frame + i, y)
             local e = pick_enemy(theatre_enemies_strong)
-            table.insert(enemies, {e, 2.5})
+            local hp_mult = 2.5
+            if e.count ~= nil then
+                for i = 1, count do
+                    table.insert(enemies, {e.path, hp_mult})
+                end
+            else
+                table.insert(enemies, {e.path, hp_mult})
+            end
         end
     end
 
@@ -42,7 +56,14 @@ function begin(theatre, machine, c_i)
         for i = 1, count do
             SetRandomSeed(x + frame + i, y)
             local e = pick_enemy(theatre_enemies_boss)
-            table.insert(enemies, {e, 1.7})
+            local hp_mult = 1.7
+            if e.count ~= nil then
+                for i = 1, count do
+                    table.insert(enemies, {e.path, hp_mult})
+                end
+            else
+                table.insert(enemies, {e.path, hp_mult})
+            end
         end
     end
 

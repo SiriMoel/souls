@@ -41,8 +41,8 @@ souls_reapers = {
             for i = 1, comp_amt do
                 --SetRandomSeed(x + entity + i, y)
                 local chances = {
-                    default = 50,
-                    souls_void = 20,
+                    default = 60,
+                    souls_void = 15,
                     boss = 1,
                 }
                 local chance_total = 0

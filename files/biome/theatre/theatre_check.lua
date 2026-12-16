@@ -9,7 +9,7 @@ if comp_c ~= nil and comp_e ~= nil then
     local enemies = ComponentGetValue2(comp_e, "value_int")
     
     if challenge ~= 0 and enemies <= 0 then
-        SoulsPrintImportant("Performance complete!", "", "void")
+        SoulsPrintImportant("Applause!", "Performance complete!", "void")
         ComponentSetValue2(comp_c, "value_int", 0)
         ComponentSetValue2(comp_e, "value_int", 0)
         

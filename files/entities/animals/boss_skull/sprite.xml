@@ -1,0 +1,165 @@
+<Sprite 
+    default_animation="skull" 
+    filename="mods/souls/files/entities/animals/boss_skull/sprite.png" 
+    offset_x="40" 
+    offset_y="50" >
+
+    <!-- !!! !!! !!! SKULL !!! !!! !!! -->
+
+    <RectAnimation 
+        name="skull"
+        pos_x="0"
+        pos_y="0"
+        frame_count="1" 
+        frames_per_row="1"
+        frame_wait="0.08"
+        frame_width="80" 
+        frame_height="100"
+        loop="1"
+    ></RectAnimation>
+
+    <!-- mage -->
+
+    <RectAnimation 
+        name="mage"
+        pos_x="0"
+        pos_y="100"
+        frame_count="4"
+        frames_per_row="4"
+        frame_wait="0.1"
+        frame_width="80" 
+        frame_height="100"
+        loop="0"
+        next_animation="mage_loop"
+    ></RectAnimation>
+    <RectAnimation 
+        name="mage_loop"
+        pos_x="320"
+        pos_y="100"
+        frame_count="5"
+        frames_per_row="5"
+        frame_wait="0.1"
+        frame_width="80" 
+        frame_height="100"
+        loop="1"
+    ></RectAnimation>
+
+    <!-- slimes -->
+
+    <RectAnimation 
+        name="slimes"
+        pos_x="0"
+        pos_y="200"
+        frame_count="4"
+        frames_per_row="4"
+        frame_wait="0.1"
+        frame_width="80" 
+        frame_height="100"
+        loop="0"
+        next_animation="slimes_loop"
+    ></RectAnimation>
+    <RectAnimation 
+        name="slimes_loop"
+        pos_x="320"
+        pos_y="200"
+        frame_count="5"
+        frames_per_row="5"
+        frame_wait="0.1"
+        frame_width="80" 
+        frame_height="100"
+        loop="1"
+    ></RectAnimation>
+
+    <!-- hiisi -->
+
+    <RectAnimation 
+        name="hiisi"
+        pos_x="0"
+        pos_y="300"
+        frame_count="4"
+        frames_per_row="4"
+        frame_wait="0.1"
+        frame_width="80" 
+        frame_height="100"
+        loop="0"
+        next_animation="hiisi_loop"
+    ></RectAnimation>
+    <RectAnimation 
+        name="hiisi_loop"
+        pos_x="320"
+        pos_y="300"
+        frame_count="5"
+        frames_per_row="5"
+        frame_wait="0.1"
+        frame_width="80" 
+        frame_height="100"
+        loop="1"
+    ></RectAnimation>
+
+    <!-- worm -->
+
+    <RectAnimation 
+        name="worm"
+        pos_x="0"
+        pos_y="400"
+        frame_count="4"
+        frames_per_row="4"
+        frame_wait="0.1"
+        frame_width="80" 
+        frame_height="100"
+        loop="0"
+        next_animation="worm_loop"
+    ></RectAnimation>
+    <RectAnimation 
+        name="worm_loop"
+        pos_x="320"
+        pos_y="400"
+        frame_count="5"
+        frames_per_row="5"
+        frame_wait="0.1"
+        frame_width="80" 
+        frame_height="100"
+        loop="1"
+    ></RectAnimation>
+
+    <!-- bat -->
+
+    <RectAnimation 
+        name="bat"
+        pos_x="0"
+        pos_y="500"
+        frame_count="4"
+        frames_per_row="4"
+        frame_wait="0.1"
+        frame_width="80" 
+        frame_height="100"
+        loop="0"
+        next_animation="bat_loop"
+    ></RectAnimation>
+    <RectAnimation 
+        name="bat_loop"
+        pos_x="320"
+        pos_y="500"
+        frame_count="5"
+        frames_per_row="5"
+        frame_wait="0.1"
+        frame_width="80" 
+        frame_height="100"
+        loop="1"
+    ></RectAnimation>
+
+    <!-- !!! !!! !!! BONE !!! !!! !!! -->
+
+    <RectAnimation 
+        name="bone"
+        pos_x="0"
+        pos_y="600"
+        frame_count="1" 
+        frames_per_row="1"
+        frame_wait="0.08"
+        frame_width="80" 
+        frame_height="100"
+        loop="1"
+    ></RectAnimation>
+
+</Sprite>

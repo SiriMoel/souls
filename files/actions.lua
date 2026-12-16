@@ -191,7 +191,7 @@ local new_actions = {
 				add_projectile("mods/souls/files/entities/projectiles/soul_blast/soul_blast.xml")
 				return 
 			end
-			local success, soul = ActionUseSouls(1)
+			local success, soul = ActionUseSoulsAdaptive(1)
 			if success then
 				add_projectile("mods/souls/files/entities/projectiles/soul_blast/soul_blast.xml")
 				c.extra_entities = c.extra_entities .. "mods/souls/files/entities/projectiles/adaptive/" .. soul .. ".xml,"
@@ -216,7 +216,7 @@ local new_actions = {
 				add_projectile("mods/souls/files/entities/projectiles/soul_arrow/proj.xml")
 				return 
 			end
-			local success, soul = ActionUseSouls(1)
+			local success, soul = ActionUseSoulsAdaptive(1)
 			if success then
 				add_projectile("mods/souls/files/entities/projectiles/soul_arrow/proj.xml")
 				c.extra_entities = c.extra_entities .. "mods/souls/files/entities/projectiles/adaptive/" .. soul .. ".xml,"
@@ -241,7 +241,7 @@ local new_actions = {
 				add_projectile("mods/souls/files/entities/projectiles/soul_bolt/proj.xml")
 				return 
 			end
-			local success, soul = ActionUseSouls(1)
+			local success, soul = ActionUseSoulsAdaptive(1)
 			if success then
 				add_projectile("mods/souls/files/entities/projectiles/soul_bolt/proj.xml")
 				c.extra_entities = c.extra_entities .. "mods/souls/files/entities/projectiles/adaptive/" .. soul .. ".xml,"
@@ -266,11 +266,29 @@ local new_actions = {
 				add_projectile("mods/souls/files/entities/projectiles/soul_ball/soul_ball.xml")
 				return 
 			end
-			local success, soul = ActionUseSouls(1)
+			local success, soul = ActionUseSoulsAdaptive(1)
 			if success then
 				add_projectile("mods/souls/files/entities/projectiles/soul_ball/soul_ball.xml")
 				c.extra_entities = c.extra_entities .. "mods/souls/files/entities/projectiles/adaptive/" .. soul .. ".xml,"
 			end
+		end,
+	},
+	{
+		id = "ADAPTIVE_EFFICIENCY",
+		name = "$action_souls_adaptive_efficiency",
+		description = "$actiondesc_souls_adaptive_efficiency",
+		sprite = "mods/souls/files/ui_gfx/gun_actions/adaptive_efficiency.png",
+		type = ACTION_TYPE_MODIFIER,
+		spawn_level = "3,4,5,6",
+		spawn_probability = "0.3,0.4,0.4,0.3",
+		price = 100,
+		mana = 25,
+		ai_never_uses = true,
+		action = function()
+			c.fire_rate_wait = c.fire_rate_wait + 12
+			current_reload_time = current_reload_time + 3
+			c.souls_adaptive_use = c.souls_adaptive_use * 0.7
+			draw_actions(1, true)
 		end,
 	},
 	{
@@ -291,7 +309,7 @@ local new_actions = {
 				add_projectile("mods/souls/files/entities/projectiles/soul_meteor/proj.xml")
 				return
 			end
-			local success, soul = ActionUseSouls(1)
+			local success, soul = ActionUseSoulsAdaptive(1)
 			if success then
 				add_projectile("mods/souls/files/entities/projectiles/soul_meteor/proj.xml")
 				c.extra_entities = c.extra_entities .. "mods/souls/files/entities/projectiles/adaptive/" .. soul .. ".xml,"

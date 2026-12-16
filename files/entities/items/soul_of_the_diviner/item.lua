@@ -104,7 +104,9 @@ if diviner_state == 5 then -- near 10 charmed creatures
 end
 
 if diviner_state == 6 then -- start a wave at the amphitheatre
-    if GameHasFlagRun("souls.amphitheatre_active") and #EntityGetInRadiusWithTag(x, y, 200, "souls_amphitheatre_enemy") > 0 then
+    local targets1 = EntityGetInRadiusWithTag(x, y, 200, "souls_theatre_curtain") or {}
+    --local targets2 = EntityGetInRadiusWithTag(x, y, 200, "souls_theatre_enemy") or {}
+    if #targets1 > 0 then
         GlobalsSetValue("souls_diviner_state", "7")
         update_this(5)
         ComponentSetValue2(comp_soulscount, "value_int", 5)

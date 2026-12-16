@@ -20,17 +20,17 @@ theatre_options = {
     },
     {
         id = "grand",
-        name = "Grand Performance",
+        name = "Grandeur",
         icon = "mods/souls/files/biome/theatre/gui/icon_2.png",
         unlocked = function() 
             return true
         end,
         price = {
-            {"soul", 50},
+            {"soul", 40},
             {"souls_void", 5},
         },
         enemies = {
-            weak = 18,
+            weak = 17,
             strong = 9,
         },
         rewards = function() 
@@ -51,8 +51,8 @@ theatre_options = {
             {"boss", 1}
         },
         enemies = {
-            weak = 22,
-            strong = 12,
+            weak = 18,
+            strong = 11,
             boss = 1,
         },
         rewards = function() 

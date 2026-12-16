@@ -16,13 +16,17 @@ if #comps > 0 then
     local e = EntityLoad(ComponentGetValue2(comp, "value_string"), e_x, e_y - 2)
 
     EntityAddTag(e, "souls_soulless")
+    EntityAddTag(e, "souls_theatre_enemy")
 
     local lua_comps = EntityGetComponentIncludingDisabled(e, "LuaComponent") or {}
     for i, lcomp in ipairs(lua_comps) do
-        local script_death = ComponentGetValue2(lcomp, "script_death") or ""
-        if script_death == "data/scripts/items/drop_money.lua" then
+        local script_death = ComponentGetValue2(lcomp, "script_death") --or ""
+        --[[if script_death == "data/scripts/items/drop_money.lua" then
             EntityRemoveComponent(e, lcomp)
             break
+        end]]
+        if script_death ~= nil then
+            EntityRemoveComponent(e, lcomp)
         end
     end
 

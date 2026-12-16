@@ -10,10 +10,10 @@ function begin(theatre, machine, c_i)
     local comp_theatre = EntityGetFirstComponentIncludingDisabled(theatre, "VariableStorageComponent", "theatre_challenge")
     ComponentSetValue2(comp_theatre, "value_int", c_i)
 
-    SoulsPrintImportant(c.name, "NYI", "void")
+    SoulsPrintImportant(c.name, "A performance begins...", "void")
     GameScreenshake(30)
     GamePlaySound("data/audio/Desktop/animals.bank", "animals/boss_centipede/open_mouth", x, y)
-    -- do curtain fx
+    EntityLoad("mods/souls/files/biome/theatre/curtain_fx.xml", x, y)
 
     local function pick_enemy(enemies)
         local e = enemies[Random(1, #enemies)]

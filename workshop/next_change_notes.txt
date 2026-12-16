@@ -1,7 +1,7 @@
 1.6.4
 
 NEW
-- ???
+- Theatre structure update
 
 CHANGED/FIXED
 - ???

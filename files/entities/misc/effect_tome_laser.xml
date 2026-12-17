@@ -1,13 +1,13 @@
 <Entity tags="souls_tome_laser_effect">
 	
 	<InheritTransformComponent 
-		_enabled="1" >
-    </InheritTransformComponent>	
+		_enabled="1" 
+	></InheritTransformComponent>	
 
 	<GameEffectComponent
 		effect="CUSTOM"
 		custom_effect_id="SOULS_TOME_LASER"
-		frames="242"
+		frames="301"
 	></GameEffectComponent>
 	
 	<UIIconComponent
@@ -17,7 +17,6 @@
 		is_perk="0"
 		display_above_head="0"
 		display_in_hud="1"
-		>
-	</UIIconComponent>
+	></UIIconComponent>
 
 </Entity>

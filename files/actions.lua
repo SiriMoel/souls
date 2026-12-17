@@ -511,7 +511,7 @@ local new_actions = {
 		spawn_level = "5,6,10",
 		spawn_probability = "0.3,0.3,0.2",
 		price = 190,
-		mana = 10,
+		mana = 30,
 		ai_never_uses = true,
 		action = function()
 			if reflecting then 
@@ -527,6 +527,8 @@ local new_actions = {
 			else
 				local success = ActionUseSouls(3)
 				if success then
+					local x, y = EntityGetTransform(souls_caster)
+					GamePlaySound("data/audio/Desktop/projectiles.bank", "projectiles/enlightened_laser/launch_dark", x, y)
 					LoadGameEffectEntityTo(souls_caster, "mods/souls/files/entities/misc/effect_tome_laser.xml")
 					c.fire_rate_wait = c.fire_rate_wait - 12
 					current_reload_time = current_reload_time - 6

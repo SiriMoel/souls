@@ -69,6 +69,11 @@ local souls_to_add = {
         name = "Void Theatre (rework)",
         xml = "theatre.xml",
     },
+    {
+        path = "mods/souls/files/entities/items/dead_ringer/dead_ringer.xml",
+        name = "Dead Ringer",
+        xml = "dead_ringer.xml",
+    },
 }
 
 for i,v in ipairs(souls_to_add) do

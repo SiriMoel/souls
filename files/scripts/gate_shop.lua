@@ -15,7 +15,7 @@ gate_shop_items = {
         spell = true,
         price = {
             {GateSouls.USUAL, {7, 15}},
-            {{"slimes", "orcs", "zombie", "spider"}, {5, 18}},
+            {{"slimes", "orcs", "zombie", "spider"}, {5, 15}},
             {{"bat", "worm", "ghost", "fungus"}, {2, 7}},
         },
         chance = function()
@@ -47,8 +47,8 @@ gate_shop_items = {
         id = "spell_t5",
         spell = true,
         price = {
-            {GateSouls.USUAL, {15, 35}},
-            {GateSouls.USUAL, {10, 30}},
+            {GateSouls.USUAL, {10, 20}},
+            {GateSouls.USUAL, {10, 25}},
             {GateSouls.USUAL, {8, 15}},
             {{"bat", "worm", "ghost", "mage"}, {2, 10}},
             {GateSouls.ALL, {1, 8}},
@@ -65,10 +65,10 @@ gate_shop_items = {
         id = "spell_t6",
         spell = true,
         price = {
-            {GateSouls.USUAL, {20, 40}},
-            {GateSouls.USUAL, {20, 35}},
+            {GateSouls.USUAL, {20, 30}},
+            {GateSouls.USUAL, {20, 25}},
             {GateSouls.USUAL, {15, 30}},
-            {{"bat", "slimes", "fungus", "orcs", "ghost", "mage"}, {10, 20}},
+            {{"bat", "slimes", "fungus", "orcs", "ghost", "mage"}, {5, 12}},
             {{"souls_void", "boss", "bat", "worm"}, {0, 2}, true},
         },
         chance = function()
@@ -87,7 +87,7 @@ gate_shop_items = {
             {GateSouls.USUAL, 7},
             {GateSouls.USUAL, 7},
             {GateSouls.USUAL, 7},
-            {"souls_void", 3, true},
+            {"souls_void", 1, true},
         },
         chance = function()
             return 0.1
@@ -129,8 +129,8 @@ gate_shop_items = {
         chance = function()
             return 1.0
         end,
-        spawn = function(x, y)
-            local opts = {"SOULS_REAPING_SHOT", "SOULS_RANDOM_REAP", --[["SOULS_SOULDOS",]] "SOULS_REAP_FROM_FIRE", "SOULS_NECRONOMICAL_REAP", "SOULS_ECHOREAP", "SOULS_REAP_SLIMY"}
+        spawn = function(x, y) -- not souldos or reap_big, also note 2 reaping_shot
+            local opts = {"SOULS_REAPING_SHOT", "SOULS_REAPING_SHOT", "SOULS_RANDOM_REAP", "SOULS_REAP_FROM_FIRE", "SOULS_NECRONOMICAL_REAP", "SOULS_ECHOREAP", "SOULS_REAP_SLIMY"}
             local item = CreateItemActionEntity(opts[Random(1, #opts)], x, y)
             return item
         end,
@@ -139,7 +139,7 @@ gate_shop_items = {
         id = "heart_fullhp",
         particles_material = "spark_green",
         price = {
-            {"soul", {50, 100}},
+            {"soul", {40, 80}},
             {{"mage", "worm", "bat", "ghost"}, {0, 15}},
             {"boss", {0, 1}},
         },
@@ -156,7 +156,7 @@ gate_shop_items = {
         name = "Boss Soul",
         particles_material = "souls_living_particles",
         price = {
-            {"soul", {35, 70}},
+            {"soul", {30, 60}},
             {"souls_void", {0, 2}, true}
         },
         chance = function()
@@ -171,7 +171,7 @@ gate_shop_items = {
         id = "void_soul",
         name = "Void Soul",
         price = {
-            {"friendly", {15, 35}},
+            {"friendly", {10, 25}},
         },
         chance = function()
             return 0.4
@@ -228,9 +228,9 @@ gate_shop_items = {
     {
         id = "soulward",
         price = {
-            {GateSouls.USUAL, {15, 25}},
-            {GateSouls.USUAL, {15, 25}},
-            {GateSouls.USUAL, {15, 25}},
+            {GateSouls.USUAL, {15, 20}},
+            {GateSouls.USUAL, {15, 20}},
+            {GateSouls.USUAL, {15, 20}},
             {"souls_void", {1, 3}},
         },
         chance = function()
@@ -270,6 +270,22 @@ gate_shop_items = {
         end,
         spawn = function(x, y)
             local item = EntityLoad("mods/souls/files/entities/items/taq_pol/item.xml", x, y)
+            return item
+        end,
+    },
+    {
+        id = "dead_ringer",
+        price = {
+            {GateSouls.USUAL, {15, 20}},
+            {GateSouls.USUAL, {15, 20}},
+            {GateSouls.USUAL, {15, 20}},
+            {"souls_void", {1, 3}},
+        },
+        chance = function()
+            return 0.3
+        end,
+        spawn = function(x, y)
+            local item = EntityLoad("mods/souls/files/entities/items/dead_ringer/dead_ringer.xml", x, y)
             return item
         end,
     },

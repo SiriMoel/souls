@@ -42,6 +42,7 @@ souls_reapers = {
                 --SetRandomSeed(x + entity + i, y)
                 local chances = {
                     default = 60,
+                    slimes = 40,
                     souls_void = 15,
                     boss = 1,
                 }

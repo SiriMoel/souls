@@ -1,0 +1,160 @@
+<Entity name="$item_souls_dead_ringer" tags="item,souls_type_selecting">
+
+    <AbilityComponent
+        ui_name="$item_souls_dead_ringer" 
+        throw_as_item="0"
+        ><gun_config
+			deck_capacity="0"
+		></gun_config>
+    </AbilityComponent>
+
+	<ItemComponent
+		_tags="enabled_in_world"
+    	is_pickable="1"
+  		is_equipable_forced="1"
+	  	ui_sprite="mods/souls/files/entities/items/dead_ringer/sprite.png"
+        item_name="$item_souls_dead_ringer"
+        ui_description="$itemdesc_souls_dead_ringer"
+    	play_hover_animation="1"
+        play_spinning_animation="0"
+        always_use_item_name_in_ui="1"
+        preferred_inventory="QUICK"
+        is_consumable="0"
+        uses_remaining="-2"
+        drinkable="0"
+	></ItemComponent>
+
+  	<VelocityComponent
+	    _tags="enabled_in_world"
+	  	gravity_y="400"
+	  	air_friction="0.55"
+	  	terminal_velocity="1000"
+	></VelocityComponent>
+	
+  	<SimplePhysicsComponent
+	    _tags="enabled_in_world"
+		_enabled="0"
+	></SimplePhysicsComponent>
+  
+  	<HitboxComponent 
+	    _tags="enabled_in_world"
+	    aabb_max_x="4" 
+	    aabb_max_y="4" 
+	    aabb_min_x="-4" 
+	    aabb_min_y="-4" 
+	    is_enemy="0" 
+	    is_item="1" 
+	    is_player="0" 
+	></HitboxComponent>
+
+  	<LightComponent 
+	    _tags="enabled_in_hand,enabled_in_world"
+		r="118"
+		g="255"
+		b="255"
+	    radius="64"
+	></LightComponent>
+
+	<SpriteComponent
+		_tags="enabled_in_hand"
+		_enabled="0"
+		offset_x="2"
+		offset_y="5"
+		image_file="mods/souls/files/entities/items/dead_ringer/sprite_in_hand.png"
+	></SpriteComponent>
+
+	<SpriteComponent 
+		_tags="enabled_in_world" 
+		_enabled="1"
+		offset_x="2"
+		offset_y="6"
+		image_file="mods/souls/files/entities/items/dead_ringer/sprite_in_world.png"
+		update_transform_rotation="0"
+		has_special_scale="1"
+		z_index="-1.5" 
+	></SpriteComponent>
+
+	<ParticleEmitterComponent
+		_enabled="0"
+        _tags="enabled_in_hand"
+        emitted_material_name="souls_soul_particles"
+        count_min="0"
+        count_max="1"
+        offset.x="-0.2"
+        offset.y="-0.2"
+        x_pos_offset_min="-0.3"
+        x_pos_offset_max="0.3"
+        y_pos_offset_min="-0.3"
+        y_pos_offset_max="0.3"
+        x_vel_min="-1.5"
+        x_vel_max="1.5"
+        y_vel_min="-1.5"
+        y_vel_max="1.5"
+        lifetime_min="0.5"
+        lifetime_max="0.9"
+		fade_based_on_lifetime="1"
+        create_real_particles="0"
+        emit_cosmetic_particles="1"
+        emission_interval_min_frames="2"
+        emission_interval_max_frames="3"
+	    delay_frames="1"
+        is_emitting="1"
+        gravity.x="0"
+        gravity.y="-10"
+    ></ParticleEmitterComponent>
+
+	<AudioLoopComponent
+		_enabled="0"
+		_tags="enabled_in_hand,open"
+		file="data/audio/Desktop/materials.bank"
+		event_name="collision/ceramic"
+		auto_play_if_enabled="1"
+		play_on_component_enable="0"
+		m_volume="0.2"
+	></AudioLoopComponent>
+
+	<AudioLoopComponent
+		_enabled="0"
+		_tags="enabled_in_hand,close"
+		file="data/audio/Desktop/materials.bank"
+		event_name="collision/ceramic"
+		auto_play_if_enabled="1"
+		play_on_component_enable="0"
+		m_volume="0.2"
+	></AudioLoopComponent>
+
+	<VariableStorageComponent
+		_tags="cd"
+		value_int="0"
+	></VariableStorageComponent>
+
+	<VariableStorageComponent
+		_tags="open"
+		value_bool="0"
+	></VariableStorageComponent>
+
+    <LuaComponent
+        _tags="souls_player_damage"
+        script_source_file="mods/souls/files/entities/items/dead_ringer/player_damage.lua"
+        execute_every_n_frame="-1"
+    ></LuaComponent>
+
+	<LuaComponent
+		_tags="enabled_in_hand,enabled_in_inventory"
+        script_source_file="mods/souls/files/entities/items/dead_ringer/update.lua"
+        execute_every_n_frame="1"
+    ></LuaComponent>
+
+	<LuaComponent
+		_tags="enabled_in_hand"
+        script_source_file="mods/souls/files/entities/items/dead_ringer/open.lua"
+        execute_every_n_frame="1"
+    ></LuaComponent>
+
+	<LuaComponent
+		_tags="enabled_in_world"
+        script_source_file="mods/souls/files/entities/items/dead_ringer/in_world.lua"
+        execute_every_n_frame="1"
+    ></LuaComponent>
+
+</Entity>

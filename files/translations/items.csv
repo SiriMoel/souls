@@ -64,3 +64,5 @@ itemdesc_souls_soul_blood_container,"It can store a large quantity of soul blood
 item_souls_taq_pol,"Spell Cloning Apparatus",,,,,,,,,,,,,,,,,,,,,,
 itemdesc_souls_taq_pol,"Some kind of spell emulator...\nIf this comes into contact with a spell, it will be transformed into a duplicate of it.",,,,,,,,,,,,,,,,,,,,,,
 item_souls_theatre_chest,"A gift from the void",,,,,,,,,,,,,,,,,,,,,,
+item_souls_dead_ringer,"Dead Ringer",,,,,,,,,,,,,,,,,,,,,,
+itemdesc_souls_dead_ringer,"Press [throw] to open.\nTaking damage while this item is open will consume 3 souls to grant an effect to help you escape.\nActivating this ability has a 30 second cooldown.\nYou will take 30% more damage while this item is open and on cooldown.",,,,,,,,,,,,,,,,,,,,,,

@@ -373,7 +373,7 @@ mod_settings = {
             {
                 id = "set_gui_key",
                 ui_name = "Open GUI",
-                ui_description = "Click this and then press the desired key.",
+                ui_description = "Click this and then press the desired key.\nThis opens the Souls GUI.",
                 value_default = false,
                 scope = MOD_SETTING_SCOPE_RUNTIME,
                 ui_fn = mod_setting_souls_key_magic,
@@ -389,8 +389,8 @@ mod_settings = {
 	        },
             {
                 id = "set_wand_key",
-                ui_name = "Select wand soul type",
-                ui_description = "Click this and then press the desired key.",
+                ui_name = "Select item soul type",
+                ui_description = "Click this and then press the desired key.\nThis lets you select what soul type is consumed by a wand or other item.",
                 value_default = false,
                 scope = MOD_SETTING_SCOPE_RUNTIME,
                 ui_fn = mod_setting_souls_key_magic,

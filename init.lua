@@ -216,7 +216,7 @@ local possible_scenes = {
         func = function() return ModSettingGet("souls.enable_fountain_structure") end,
     },
     {
-        scene = {-2980, 3800, "mods/souls/files/biome/bansheeplace/bansheeplace.xml", true},
+        scene = {-3380, 3800, "mods/souls/files/biome/bansheeplace/bansheeplace.xml", true},
         func = function() return ModSettingGet("souls.enable_banshee") end,
     },
     {

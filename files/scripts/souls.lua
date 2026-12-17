@@ -186,6 +186,69 @@ function SpellUseSouls(caster, n) -- "spell" is used very loosely (im lazy so ha
     return success, soul_used
 end
 
+function ItemUseSouls(caster, item, n)
+    if not EntityHasTag(caster, "player_unit") then return false end
+    local success = false
+    local soul_used
+    local divine = EntityHasTag(caster, "souls_divine")
+	if true then
+        local soul = WandSoulType(item)
+        if soul == "any" then
+            local counts = SoulCounts(caster)
+            if counts["total"] >= n then
+                local used_n = 0
+                local used = {}
+                while used_n < n do
+                    for k,v in pairs(counts) do
+                        if tostring(k) ~= "total" and tostring(k) ~= "total_boss" and tostring(k) ~= "boss" then
+                            if v > 0 then
+                                used[k] = (used[k] or 0) - 1
+                                used_n = used_n + 1
+                                counts[tostring(k)] = counts[tostring(k)] - 1
+                                if n == 1 then
+                                    soul_used = tostring(k)
+                                    break
+                                end
+                            end
+                        end
+                    end
+                end
+                if not divine then
+                    EditSoulCounts(used, caster)
+                end
+                success = true
+            else
+                success = false
+            end
+        else
+            local count = SoulCount(soul, caster)
+            if count >= n then
+                if n == 1 then
+                    soul_used = tostring(soul)
+                end
+                local used = {}
+                used[soul] = -n
+                if not divine then
+                    EditSoulCounts(used, caster)
+                end
+                success = true
+            else
+                success = false
+            end
+        end
+	end
+    if success then
+        local comp_used = EntityGetFirstComponentIncludingDisabled(caster, "VariableStorageComponent", "souls_used_total")
+        if comp_used ~= nil then
+            local amt_used = ComponentGetValue2(comp_used, "value_int")
+            amt_used = amt_used + n
+            ComponentSetValue2(comp_used, "value_int", amt_used)
+        end
+    end
+    if divine then success = true end
+    return success, soul_used
+end
+
 function SpellUseSpecificSouls(caster, spell_souls)
     local success = true
     local divine = EntityHasTag(caster, "souls_divine")

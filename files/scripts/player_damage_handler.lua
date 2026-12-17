@@ -41,12 +41,12 @@ end
 function damage_received(damage, message, entity_thats_responsible, is_fatal, projectile_thats_responsible)
     local player = GetUpdatedEntityID()
 
-    if damage > 0 then
+    --[[if damage > 0 then
         if GameHasFlagRun("souls_cursed") then
             local souls_lost = math.floor(damage / 0.2) -- 5 damage = 1 soul lost
             LoseSouls(player, souls_lost, false)
         end
-    end
+    end]]
 
     local held_item = HeldItem(player)
     local inv_items = GameGetAllInventoryItems(player) or {}

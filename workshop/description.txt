@@ -8,7 +8,7 @@ Slain enemies drop souls to use with this mod's content (not just spells).
 
 [b]47[/b] spells
 [b]4[/b] perks
-[b]11+[/b] items
+[b]12+[/b] items
 [b]8[/b] enemies
 [b]5[/b] structures
 [b]10+[/b] materials

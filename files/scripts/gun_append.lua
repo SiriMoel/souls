@@ -59,6 +59,7 @@ function SoulsEndShot()
 end
 
 function ActionUseSouls(to_use)
+    if not EntityHasTag(souls_caster, "player_unit") then return false end
     local function check_enough(st, amt, update_missing)
         if update_missing == nil then update_missing = true end
         if souls_divine then amt = 0 end
@@ -116,6 +117,7 @@ function ActionUseSouls(to_use)
 end
 
 function ActionUseSoulsAdaptive(to_use)
+    if not EntityHasTag(souls_caster, "player_unit") then return false end
     local function check_enough(st, amt, update_missing)
         if update_missing == nil then update_missing = true end
         if souls_divine then amt = 0 end

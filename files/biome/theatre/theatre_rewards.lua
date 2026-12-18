@@ -1,4 +1,5 @@
 dofile_once("mods/souls/files/scripts/souls.lua")
+dofile_once("mods/souls/files/scripts/tome_upgrades.lua")
 
 theatre_rewards = {
     {
@@ -80,7 +81,7 @@ theatre_rewards = {
         id = "wand_t10",
         chance = function(c) 
             if c >= 2 then
-                return c * 0.7
+                return c * 0.6
             else
                 return 0
             end
@@ -105,6 +106,33 @@ theatre_rewards = {
         end,
         spawn = function(c, x, y) 
             CreateItemActionEntity(GetRandomAction(x + GameGetFrameNum(), y, 10), x, y)
+        end,
+    },
+    {
+        id = "soulward",
+        chance = function(c) 
+            return 0.1
+        end,
+        spawn = function(c, x, y) 
+            EntityLoad("mods/souls/files/entities/items/soulward/soulward.xml", x, y)
+        end,
+    },
+    {
+        id = "dead_ringer",
+        chance = function(c) 
+            return 0.6
+        end,
+        spawn = function(c, x, y) 
+            EntityLoad("mods/souls/files/entities/items/dead_ringer/dead_ringer.xml", x, y)
+        end,
+    },
+    {
+        id = "mask",
+        chance = function(c) 
+            return 0.2
+        end,
+        spawn = function(c, x, y) 
+            EntityLoad("mods/souls/files/entities/items/mask/mask.xml", x, y)
         end,
     },
 }
@@ -140,6 +168,7 @@ function TheatreRewards(c, x, y, n)
         end
     end
 
+    local frame = GameGetFrameNum()
     for i = 1, c * 3 do
         SetRandomSeed(x + i + frame, y)
         local pos_x = x + Random(-5, 5)

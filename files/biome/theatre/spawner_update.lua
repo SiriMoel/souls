@@ -1,7 +1,7 @@
 local this = GetUpdatedEntityID()
 local x, y = EntityGetTransform(this)
 
-local comps = EntityGetComponentIncludingDisabled(this, "VariableStorageComponent", "theatre_enemy")
+local comps = EntityGetComponentIncludingDisabled(this, "VariableStorageComponent", "theatre_enemy") or {}
 if #comps > 0 then
     local comp = comps[1]
 
@@ -32,7 +32,7 @@ if #comps > 0 then
 
     local comp_genome = EntityGetFirstComponentIncludingDisabled(e, "GenomeDataComponent")
     if comp_genome ~= nil then
-        ComponentSetValue2(comp_genome, herd_id, StringToHerdId("souls_void"))
+        ComponentSetValue2(comp_genome, "herd_id", StringToHerdId("souls_void"))
     end
 
     local hp_mult = ComponentGetValue2(comp, "value_float")
@@ -57,6 +57,9 @@ if #comps > 0 then
     -- add other things ??? (attacks? damage handler?)
 
     -- load spawn fx entity
+
+    local effect = EntityLoad("data/entities/misc/effect_protection_all_short.xml", e_x, e_y)
+    EntityAddChild(e, effect)
 
     EntityRemoveComponent(this, comp)
 else

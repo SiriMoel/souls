@@ -1,5 +1,5 @@
 <Sprite 
-	filename="mods/souls/files/entities/items/masks/sprite_mask.png" 
+	filename="mods/souls/files/entities/items/mask/sprite_mask.png" 
 	offset_x="5" 
 	offset_y="17" 
 	default_animation="stand">

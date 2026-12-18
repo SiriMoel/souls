@@ -1,4 +1,4 @@
-<Entity tags="teleportable_NOT,item_physics,chest,item_pickup,effectable_prop">
+<Entity tags="souls_theatre_chest,teleportable_NOT,item_physics,chest,item_pickup,effectable_prop">
 
     <UIInfoComponent
         name="$item_souls_theatre_chest"

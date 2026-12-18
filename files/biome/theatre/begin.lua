@@ -15,6 +15,8 @@ function begin(theatre, machine, c_i)
     GamePlaySound("data/audio/Desktop/animals.bank", "animals/boss_centipede/open_mouth", x, y)
     EntityLoad("mods/souls/files/biome/theatre/curtain_fx.xml", x, y)
 
+    LoadPixelScene("mods/souls/files/biome/theatre/scene.png", "mods/souls/files/biome/theatre/visual.png", x-256, y-256, "", true, nil, nil, nil, true)
+
     local function pick_enemy(enemies)
         local e = enemies[Random(1, #enemies)]
         return e
@@ -23,12 +25,12 @@ function begin(theatre, machine, c_i)
     local enemies = {}
 
     if c.enemies.weak ~= nil then
-        for i = 1, count do
+        for i = 1, c.enemies.weak do
             SetRandomSeed(x + frame + i, y)
             local e = pick_enemy(theatre_enemies_weak)
-            local hp_mult = 2.2
+            local hp_mult = 5 + c_i * 3
             if e.count ~= nil then
-                for i = 1, count do
+                for i = 1, e.count do
                     table.insert(enemies, {e.path, hp_mult})
                 end
             else
@@ -38,12 +40,12 @@ function begin(theatre, machine, c_i)
     end
 
     if c.enemies.strong ~= nil then
-        for i = 1, count do
+        for i = 1, c.enemies.strong do
             SetRandomSeed(x + frame + i, y)
             local e = pick_enemy(theatre_enemies_strong)
-            local hp_mult = 2.5
+            local hp_mult = 7 + c_i * 4
             if e.count ~= nil then
-                for i = 1, count do
+                for i = 1, e.count do
                     table.insert(enemies, {e.path, hp_mult})
                 end
             else
@@ -53,12 +55,12 @@ function begin(theatre, machine, c_i)
     end
 
     if c.enemies.boss ~= nil then
-        for i = 1, count do
+        for i = 1, c.enemies.boss do
             SetRandomSeed(x + frame + i, y)
             local e = pick_enemy(theatre_enemies_boss)
-            local hp_mult = 1.7
+            local hp_mult = 2 + c_i
             if e.count ~= nil then
-                for i = 1, count do
+                for i = 1, e.count do
                     table.insert(enemies, {e.path, hp_mult})
                 end
             else
@@ -71,6 +73,12 @@ function begin(theatre, machine, c_i)
     if comp_enemies ~= nil then
         ComponentSetValue2(comp_enemies, "value_int", #enemies)
     end
+
+    local comp_frame = EntityGetFirstComponentIncludingDisabled(theare, "VariableStorageComponent", "frame_started") or EntityAddComponent2(theatre, "VariableStorageComponent", {
+        _tags = "frame_started",
+        value_int = 0
+    })
+    ComponentSetValue2(comp_frame, "value_int", GameGetFrameNum())
 
     local spawner = EntityLoad("mods/souls/files/biome/theatre/spawner.xml", x, y)
     for i, v in ipairs(enemies) do

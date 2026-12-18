@@ -105,19 +105,22 @@ gate_shop_items = {
             {GateSouls.USUAL, 30},
             {GateSouls.USUAL, 20},
             {GateSouls.ALL, {1, 15}},
-            {"boss", 1, true},
+            {"boss", {0, 1}, true},
         },
         chance = function()
             return 0.3
         end,
         spawn = function(x, y)
-            local opts = {"SOULS_TOME_SLICE", "SOULS_TOME_LAUNCHER", "SOULS_TOME_LASER", "SOULS_TOME_SPELLBOOK_2"}
+            local opts = {"SOULS_TOME_SLICE", "SOULS_TOME_LAUNCHER"}
+            if Random(1, 10) > 7 then
+                local opts = {"SOULS_TOME_LASER", "SOULS_TOME_SPELLBOOK_2"}
+            end
             local item = CreateItemActionEntity(opts[Random(1, #opts)], x, y)
             return item
         end,
     },
     {
-        id = "reaping_spell", -- not souldos or big reap
+        id = "reaping_spell",
         spell = true,
         price = {
             {GateSouls.USUAL, {6, 18}},
@@ -231,7 +234,7 @@ gate_shop_items = {
             {GateSouls.USUAL, {15, 20}},
             {GateSouls.USUAL, {15, 20}},
             {GateSouls.USUAL, {15, 20}},
-            {"souls_void", {1, 3}},
+            {"boss", {0, 1}, true},
         },
         chance = function()
             return 0.2
@@ -279,13 +282,29 @@ gate_shop_items = {
             {GateSouls.USUAL, {15, 20}},
             {GateSouls.USUAL, {15, 20}},
             {GateSouls.USUAL, {15, 20}},
-            {"souls_void", {1, 3}},
+            {"boss", {0, 1}, true},
         },
         chance = function()
             return 0.3
         end,
         spawn = function(x, y)
             local item = EntityLoad("mods/souls/files/entities/items/dead_ringer/dead_ringer.xml", x, y)
+            return item
+        end,
+    },
+    {
+        id = "mask",
+        price = {
+            {GateSouls.USUAL, {15, 20}},
+            {GateSouls.USUAL, {15, 20}},
+            {GateSouls.USUAL, {15, 20}},
+            {"boss", {0, 1}, true},
+        },
+        chance = function()
+            return 0.1
+        end,
+        spawn = function(x, y)
+            local item = EntityLoad("mods/souls/files/entities/items/mask/mask.xml", x, y)
             return item
         end,
     },

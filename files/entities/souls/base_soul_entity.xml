@@ -90,10 +90,5 @@
         script_source_file="mods/souls/files/entities/souls/soul_entity.lua"
         execute_every_n_frame="1"
     ></LuaComponent>
-
-    <LuaComponent
-        script_source_file="mods/souls/files/scripts/souls_collect.lua"
-        execute_every_n_frame="1"
-    ></LuaComponent>
-
+	
 </Entity>

@@ -4,12 +4,15 @@ NEW
 - Theatre structure update
 - Spell: Adaptive Efficiency
 - Item: Dead Ringer
+- Item: Reaper Mask
 
 CHANGED/FIXED
 - Reduced the chance of Void, Slime, and Boss souls being reaped using the 'Reap Slime To Random' spell
 - Moved Huutava sielu's location a little bit
 - Reduced some prices at the Void Gate
 - Tome Laser: Effect duration (4s -> 5s), mana cost (10 -> 30), damage (3 -> 2), added sound fx
+- Phylactery sprite tweaks
+- Tweaked soul collecting
 
 INTERNAL (should i keep this section?)
 - ActionUseSoulsAdaptive()

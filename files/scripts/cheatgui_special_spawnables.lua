@@ -74,6 +74,11 @@ local souls_to_add = {
         name = "Dead Ringer",
         xml = "dead_ringer.xml",
     },
+    {
+        path = "mods/souls/files/entities/items/mask/mask.xml",
+        name = "Soul Mask",
+        xml = "mask.xml",
+    },
 }
 
 for i,v in ipairs(souls_to_add) do

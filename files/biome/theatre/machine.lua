@@ -118,7 +118,8 @@ local comp_theatre = EntityGetFirstComponentIncludingDisabled(theatre, "Variable
 local current_challenge = ComponentGetValue2(comp_theatre, "value_int")
 if current_challenge == 0 then
     local targets = EntityGetInRadiusWithTag(x, y, 14, "player_unit") or {}
-    if #targets > 0 then
+    local targets2 = EntityGetInRadiusWithTag(x, y, 20, "souls_theatre_chest") or {}
+    if #targets > 0 and #targets2 == 0 then
         TheatreGuiUpdate(targets[1])
     else
         GuiDestroy(theatre_gui)

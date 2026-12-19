@@ -3,6 +3,8 @@
     <Base file="mods/souls/files/entities/souls/base_soul_entity.xml">
         <SpriteComponent
             rect_animation="souls_void_a"
+            special_scale_x="1"
+		    special_scale_y="1"
         ></SpriteComponent>
 
         <ParticleEmitterComponent

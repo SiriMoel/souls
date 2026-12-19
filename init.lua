@@ -240,12 +240,10 @@ inject(args.StringFile, modes.PREPEND, "data/shaders/post_final.frag", "varying 
 GameSetPostFxParameter("souls_boss_soul_effect_amount", 0, 0, 0, 0)
 GameSetPostFxParameter("souls_trip", 0, 0, 0, 0)
 
--- glimmers expanded
 if ModIsEnabled("GlimmersExpanded") then
 	ModLuaFileAppend("mods/GlimmersExpanded/files/lib/glimmer_data.lua", "mods/souls/files/scripts/glimmersexpanded.lua")
 end
 
--- meta leveling
 --[[if ModIsEnabled("meta_leveling") then
     ModLuaFileAppend("mods/meta_leveling/files/for_modders/rewards_append.lua", "mods/souls/files/scripts/ml_rewards.lua")
     ModLuaFileAppend("mods/meta_leveling/files/for_modders/progress_appends.lua", "mods/souls/files/scripts/ml_progress.lua")

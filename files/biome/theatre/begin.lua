@@ -28,7 +28,7 @@ function begin(theatre, machine, c_i)
         for i = 1, c.enemies.weak do
             SetRandomSeed(x + frame + i, y)
             local e = pick_enemy(theatre_enemies_weak)
-            local hp_mult = 5 + c_i * 3
+            local hp_mult = 3 + c_i * 7
             if e.count ~= nil then
                 for i = 1, e.count do
                     table.insert(enemies, {e.path, hp_mult})
@@ -43,7 +43,7 @@ function begin(theatre, machine, c_i)
         for i = 1, c.enemies.strong do
             SetRandomSeed(x + frame + i, y)
             local e = pick_enemy(theatre_enemies_strong)
-            local hp_mult = 7 + c_i * 4
+            local hp_mult = 3 + c_i * 11
             if e.count ~= nil then
                 for i = 1, e.count do
                     table.insert(enemies, {e.path, hp_mult})
@@ -58,7 +58,7 @@ function begin(theatre, machine, c_i)
         for i = 1, c.enemies.boss do
             SetRandomSeed(x + frame + i, y)
             local e = pick_enemy(theatre_enemies_boss)
-            local hp_mult = 2 + c_i
+            local hp_mult = 1 + c_i * 5
             if e.count ~= nil then
                 for i = 1, e.count do
                     table.insert(enemies, {e.path, hp_mult})
@@ -74,10 +74,7 @@ function begin(theatre, machine, c_i)
         ComponentSetValue2(comp_enemies, "value_int", #enemies)
     end
 
-    local comp_frame = EntityGetFirstComponentIncludingDisabled(theare, "VariableStorageComponent", "frame_started") or EntityAddComponent2(theatre, "VariableStorageComponent", {
-        _tags = "frame_started",
-        value_int = 0
-    })
+    local comp_frame = EntityGetFirstComponentIncludingDisabled(theatre, "VariableStorageComponent", "frame_started")
     ComponentSetValue2(comp_frame, "value_int", GameGetFrameNum())
 
     local spawner = EntityLoad("mods/souls/files/biome/theatre/spawner.xml", x, y)

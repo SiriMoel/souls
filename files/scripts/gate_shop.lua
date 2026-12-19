@@ -269,7 +269,7 @@ gate_shop_items = {
             {GateSouls.ALL, {4, 6}},
         },
         chance = function()
-            return 1.5
+            return 1.1
         end,
         spawn = function(x, y)
             local item = EntityLoad("mods/souls/files/entities/items/taq_pol/item.xml", x, y)

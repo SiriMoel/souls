@@ -28,7 +28,7 @@
 
     <SpriteComponent
         image_file="mods/souls/files/entities/projectiles/grabber/sprite.xml"    
-        alpha="1.0"
+        alpha="0.6"
     ></SpriteComponent>
 	
 	<ParticleEmitterComponent 

@@ -12,6 +12,12 @@
 		value_int="0"
 	></VariableStorageComponent>
 
+	<VariableStorageComponent
+		_tags="frame_started"
+		name="frame_started"
+		value_int="0"
+	></VariableStorageComponent>
+
 	<LuaComponent
         script_source_file="mods/souls/files/biome/theatre/spawn.lua"
         execute_on_added="1"

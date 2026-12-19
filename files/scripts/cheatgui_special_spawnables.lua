@@ -64,11 +64,11 @@ local souls_to_add = {
         name = "Gnome",
         xml = "gnome.xml",
     },
-    {
+    --[[{
         path = "mods/souls/files/biome/theatre/theatre.xml",
         name = "Void Theatre (rework)",
         xml = "theatre.xml",
-    },
+    },]]
     {
         path = "mods/souls/files/entities/items/dead_ringer/dead_ringer.xml",
         name = "Dead Ringer",

@@ -39,6 +39,10 @@ local stop_dist = 10
 
 local a = -math.pi / 2
 
+if EntityHasTag(this, "souls_boss_soul") then
+    max_speed = 1.0
+end
+
 --- !!! move !!!
 
 if frame_now <= frame_created + 30 then
@@ -52,7 +56,7 @@ if frame_now <= frame_created + 30 then
 else
     collectors = EntityGetInRadiusWithTag(x, y, 300, "souls_collector_good") or {}
     if #collectors > 0 then
-        local target = collectors[1]
+        local target = EntityGetClosestWithTag(x, y, "souls_collector_good") --collectors[1]
 
         local t_x, t_y = EntityGetTransform(target)
 
@@ -123,6 +127,7 @@ if collectors ~= nil then
     local t = EntityGetInRadiusWithTag(x, y, collect_dist + 8, "souls_collector_good") or {}
     if #t > 0 then
         local player = EntityGetWithTag("player_unit")[1]
+        local comp_soul = EntityGetFirstComponentIncludingDisabled(this, "VariableStorageComponent", "soul")
         local soul = ComponentGetValue2(comp_soul, "value_string")
         local amt = 1
         SetRandomSeed(x + this + GameGetFrameNum(), y)

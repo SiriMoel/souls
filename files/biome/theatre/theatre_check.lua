@@ -11,10 +11,13 @@ if comp_c ~= nil and comp_e ~= nil then
     local enemies = ComponentGetValue2(comp_e, "value_int")
     local enemies_near = EntityGetInRadiusWithTag(x, y, 500, "souls_theatre_enemy") or {}
 
-    local comp_frame = EntityGetFirstComponentIncludingDisabled(theare, "VariableStorageComponent", "frame_started") or EntityAddComponent2(theatre, "VariableStorageComponent", {
-        _tags = "frame_started",
-        value_int = 0
-    })
+    local comp_frame = EntityGetFirstComponentIncludingDisabled(theatre, "VariableStorageComponent", "frame_started")
+    if comp_frame == nil then
+        comp_frame = EntityAddComponent2(theatre, "VariableStorageComponent", {
+            _tags = "frame_started",
+            value_int = GameGetFrameNum()
+        })
+    end
     local frame = ComponentGetValue2(comp_frame, "value_int")
 
     if (challenge ~= 0) and (enemies <= 0 or #enemies_near <= 0) and (GameGetFrameNum() > frame + 300) then

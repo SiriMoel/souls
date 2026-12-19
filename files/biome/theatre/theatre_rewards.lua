@@ -10,7 +10,7 @@ theatre_rewards = {
         spawn = function(c, x, y) 
             local soul_types = GetSoulTypes()
             local frame = GameGetFrameNum()
-            for i = 1, 5 + c * 15 do
+            for i = 1, 10 + c * 25 do
                 SetRandomSeed(x + i + frame, y)
                 local soul = soul_types[Random(1, #soul_types - 1)]
                 local pos_x = x + Random(-5, 5)
@@ -37,7 +37,7 @@ theatre_rewards = {
     {
         id = "taq_pol",
         chance = function(c) 
-            return c * 1.4      
+            return c * 0.8
         end,
         spawn = function(c, x, y) 
             EntityLoad("mods/souls/files/entities/items/taq_pol/item.xml", x, y)

@@ -12,7 +12,9 @@ CHANGED/FIXED
 - Reduced some prices at the Void Gate
 - Tome Laser: Effect duration (4s -> 5s), mana cost (10 -> 30), damage (3 -> 2), added sound fx
 - Phylactery sprite tweaks
-- Tweaked soul collecting
+- Reduced Soul Grabber projectile sprite opacity
+- Tweaked soul collecting & soul pickup vfx
+- Reduced the size of soul pickups (all except Boss & Void)
 
 INTERNAL (should i keep this section?)
 - ActionUseSoulsAdaptive()

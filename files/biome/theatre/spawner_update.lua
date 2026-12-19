@@ -45,6 +45,8 @@ if #comps > 0 then
             hp = hp * hp_mult
             ComponentSetValue2(comp_dmg, "max_hp", max_hp)
             ComponentSetValue2(comp_dmg, "hp", hp)
+            --ComponentSetValue2(comp_dmg, "ragdoll_material", "souls_soul_particles")
+            ComponentSetValue2(comp_dmg, "create_ragdoll", false)
         end
     end
 
@@ -52,9 +54,14 @@ if #comps > 0 then
         script_death = "mods/souls/files/biome/theatre/enemy_death.lua"
     })
 
-    -- set souls force soul type comp (if it exists)?
-
-    -- add other things ??? (attacks? damage handler?)
+    EntityAddComponent2(e, "VariableStorageComponent", {
+        _tags = "souls_theatre_frame_damaged",
+        value_int = 0
+    })
+    EntityAddComponent2(e, "LuaComponent", {
+        script_damage_about_to_be_received = "mods/souls/files/biome/theatre/enemy_damage_handler.lua",
+        execute_every_n_frame = -1
+    })
 
     -- load spawn fx entity
 

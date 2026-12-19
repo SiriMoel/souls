@@ -50,6 +50,12 @@ function TheatreGuiUpdate(player)
 
     GuiOptionsAdd(theatre_gui, GUI_OPTION.NoPositionTween)
 
+    local title_text = "Use souls to challenge enemies for various rewards..."
+    local title_text_width = GuiGetTextDimensions(theatre_gui, title_text)
+    text_outline(title_text, gui_x - title_text_width * 0.5, gui_y - 15, 5)
+    GuiZSetForNextWidget(theatre_gui, 5)
+    GuiText(theatre_gui, gui_x - title_text_width * 0.5, gui_y - 15, title_text)
+
     local c_width = 80
     local opts_count = #theatre_options -- update this when/if i add unlockable challenges
     for i = 1, opts_count do

@@ -142,7 +142,6 @@ if ModSettingGet("souls.enable_enemies") == true then
     end
 end
 
--- translations
 local translations = ModTextFileGetContent("data/translations/common.csv")
 if translations ~= nil then
 	local translations_files = {
@@ -165,15 +164,18 @@ if translations ~= nil then
 	ModTextFileSetContent("data/translations/common.csv", translations)
 end
 
+dofile_once("mods/souls/files/scripts/genomes.lua")
+
 -- pixel scenes (thanks graham)
 local function add_scene(table)
 	local biome_path = ModIsEnabled("noitavania") and "mods/noitavania/data/biome/_pixel_scenes.xml" or "data/biome/_pixel_scenes.xml"
 	local content = ModTextFileGetContent(biome_path)
 	local string = "<mBufferedPixelScenes>"
 	local worldsize = ModTextFileGetContent("data/compatibilitydata/worldsize.txt") or 35840
+    local parity_on = ModIsEnabled("parallel_parity")
 	for i = 1, #table do
 		string = string .. [[<PixelScene pos_x="]] .. table[i][1] .. [[" pos_y="]] .. table[i][2] .. [[" just_load_an_entity="]] .. table[i][3] .. [["/>]]
-		if table[i][4] then
+		if table[i][4] and not parity_on then
 			-- make things show up in first 2 parallel worlds
 			-- hopefully this won't cause too much lag when starting a run
 			string = string .. [[<PixelScene pos_x="]] .. table[i][1] + worldsize .. [[" pos_y="]] .. table[i][2] .. [[" just_load_an_entity="]] .. table[i][3] .. [["/>]]
@@ -262,10 +264,10 @@ if ModIsEnabled("anvil_of_destiny") then
     ModLuaFileAppend("mods/anvil_of_destiny/files/scripts/modded_content.lua", "mods/souls/files/scripts/anvil_of_destiny.lua")
 end
 
---[[if ModIsEnabled("parallel_parity") then -- UserK? I barely know her!
-    ModLuaFileAppend("mods/parallel_parity/settings.lua", "mods/souls/files/scripts/parallel_parity_settings.lua")
-    ModLuaFileAppend("mods/parallel_parity/data.lua", "mods/souls/files/scripts/parallel_parity_data.lua")
-end]]
+if ModIsEnabled("parallel_parity") then
+    ModLuaFileAppend("mods/parallel_parity/data.lua", "mods/souls/files/scripts/parallel_parity/data.lua")
+    ModLuaFileAppend("mods/parallel_parity/settings.lua", "mods/souls/files/scripts/parallel_parity/settings.lua")
+end
 
 dofile_once("mods/souls/files/scripts/souls_gui.lua")
 
@@ -275,7 +277,6 @@ function OnWorldPreUpdate()
     end
 end
 
--- player
 function OnPlayerSpawned(player)
     dofile_once("mods/souls/files/scripts/souls.lua")
 
@@ -303,9 +304,6 @@ function OnPlayerSpawned(player)
 
     GameAddFlagRun("souls_init")
 end
-
--- genomes
-dofile_once("mods/souls/files/scripts/genomes.lua")
 
 function OnPausedChanged(is_paused, is_inventory_pause)
     if is_paused then

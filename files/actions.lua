@@ -1,7 +1,7 @@
 dofile_once("mods/souls/files/scripts/souls.lua")
 
 local new_actions = {
-	--[[{
+	{
 		id = "HAX", -- DONT FORGET TO COMMENT THIS!!!
 		name = "cheating!",
 		description = "cheating!",
@@ -18,7 +18,7 @@ local new_actions = {
 			--EditSoulCounts({["orcs"] = 1}, caster)
 			AcquireManySouls(caster)
 		end,
-	},]]
+	},
 	{
 		id = "REAPING_SHOT",
 		name = "$action_souls_reaping_shot",
@@ -43,7 +43,7 @@ local new_actions = {
 		related_extra_entities = {"mods/souls/files/entities/projectiles/reap_random.xml"},
 		type = ACTION_TYPE_MODIFIER,
 		spawn_level = "3,4,5,6",
-		spawn_probability = "0.4,0.4,0.5,0.5",
+		spawn_probability = "0.3,0.3,0.3,0.4",
 		price = 100,
 		mana = 35,
 		action = function()
@@ -59,7 +59,7 @@ local new_actions = {
 		related_extra_entities = {"mods/souls/files/entities/projectiles/reap_souldos.xml"},
 		type = ACTION_TYPE_MODIFIER,
 		spawn_level = "4,5,6,10",
-		spawn_probability = "0.4,0.5,0.5,0.6",
+		spawn_probability = "0.4,0.5,0.5,0.5",
 		price = 200,
 		mana = 20,
 		action = function()
@@ -92,7 +92,7 @@ local new_actions = {
 		spawn_requires_flag = "souls_banshee_slain",
 		type = ACTION_TYPE_MODIFIER,
 		spawn_level  = "3,4,5",
-		spawn_probability = "0.1,0.2,0.1",
+		spawn_probability = "0.3,0.3,0.3",
 		price = 100,
 		mana = 3,
 		action = function()
@@ -111,7 +111,7 @@ local new_actions = {
 		spawn_requires_flag = "souls_banshee_slain",
 		type = ACTION_TYPE_MODIFIER,
 		spawn_level  = "3,4,5",
-		spawn_probability = "0.1,0.2,0.1",
+		spawn_probability = "0.3,0.3,0.3",
 		price = 100,
 		mana = 6,
 		action = function()
@@ -129,7 +129,7 @@ local new_actions = {
 		spawn_requires_flag = "souls_banshee_slain",
 		type = ACTION_TYPE_MODIFIER,
 		spawn_level  = "3,4,5",
-		spawn_probability = "0.1,0.2,0.1",
+		spawn_probability = "0.1,0.1,0.2",
 		price = 100,
 		mana = 50,
 		action = function()
@@ -146,8 +146,8 @@ local new_actions = {
 		related_extra_entities = {"mods/souls/files/entities/projectiles/reap_big.xml"},
 		spawn_requires_flag = "souls_banshee_slain", -- or souls_sotd_quest_done ?
 		type = ACTION_TYPE_MODIFIER,
-		spawn_level  = "5,6,10",
-		spawn_probability = "0.1,0.1,0.2",
+		spawn_level  = "5,6",
+		spawn_probability = "0.1,0.1",
 		price = 160,
 		mana = 110,
 		custom_xml_file = "mods/souls/files/entities/misc/card_reap_big.xml",
@@ -280,9 +280,9 @@ local new_actions = {
 		sprite = "mods/souls/files/ui_gfx/gun_actions/adaptive_efficiency.png",
 		type = ACTION_TYPE_MODIFIER,
 		spawn_level = "3,4,5,6",
-		spawn_probability = "0.3,0.4,0.4,0.3",
-		price = 100,
-		mana = 25,
+		spawn_probability = "0.3,0.3,0.3,0.2",
+		price = 140,
+		mana = 30,
 		ai_never_uses = true,
 		action = function()
 			c.fire_rate_wait = c.fire_rate_wait + 12

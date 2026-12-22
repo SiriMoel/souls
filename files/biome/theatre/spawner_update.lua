@@ -68,6 +68,8 @@ if #comps > 0 then
     local effect = EntityLoad("data/entities/misc/effect_protection_all_short.xml", e_x, e_y)
     EntityAddChild(e, effect)
 
+    EntityLoad("mods/souls/files/entities/misc/soul_blood_fx.xml", e_x, e_y)
+
     EntityRemoveComponent(this, comp)
 else
     EntityKill(this)

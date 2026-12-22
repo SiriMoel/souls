@@ -264,10 +264,10 @@ if ModIsEnabled("anvil_of_destiny") then
     ModLuaFileAppend("mods/anvil_of_destiny/files/scripts/modded_content.lua", "mods/souls/files/scripts/anvil_of_destiny.lua")
 end
 
-if ModIsEnabled("parallel_parity") then
+--[[if ModIsEnabled("parallel_parity") then -- this will be added when userk fixes parallel parity mod compat
     ModLuaFileAppend("mods/parallel_parity/data.lua", "mods/souls/files/scripts/parallel_parity/data.lua")
     ModLuaFileAppend("mods/parallel_parity/settings.lua", "mods/souls/files/scripts/parallel_parity/settings.lua")
-end
+end]]
 
 dofile_once("mods/souls/files/scripts/souls_gui.lua")
 

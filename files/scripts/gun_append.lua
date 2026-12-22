@@ -124,8 +124,10 @@ function ActionUseSoulsAdaptive(to_use)
         souls_used[st] = souls_used[st] or 0
         if souls_counts[st] + souls_used[st] >= amt then
             if not reflecting and (Random() > c.souls_adaptive_use) then
-                GamePrint("!!")
-                souls_used["total"] = souls_used["total"] + amt
+                local pos_x, pos_y = EntityGetTransform(souls_caster)
+                EntityLoad("mods/souls/files/entities/misc/efficiency_fx.xml", pos_x, pos_y - 3)
+                GamePlaySound("data/audio/Desktop/projectiles.bank", "projectiles/enlightened_laser/launch_light", pos_x, pos_y)
+                --souls_used["total"] = souls_used["total"] + amt
             else
                 souls_used[st] = souls_used[st] - amt
                 souls_used["total"] = souls_used["total"] + amt

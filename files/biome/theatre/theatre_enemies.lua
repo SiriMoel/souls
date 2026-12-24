@@ -28,7 +28,7 @@ theatre_enemies_strong = {
 
 theatre_enemies_boss = {
     {path="data/entities/animals/boss_alchemist/boss_alchemist.xml"},
-    {path="data/entities/animals/souls_boss_banshee.xml"},
+    --{path="data/entities/animals/souls_boss_banshee.xml"},
     {path="data/entities/animals/boss_limbs/boss_limbs.xml"},
     {path="data/entities/animals/boss_wizard/boss_wizard.xml"},
     {path="data/entities/animals/wizard_poly.xml", count=5},

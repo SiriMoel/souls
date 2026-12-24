@@ -1,4 +1,4 @@
-SOULS_VERSION = 6.04 -- update mod.xml, also settings.lua for the version after major updates
+SOULS_VERSION = 6.04 -- update mod.xml and settings.lua !!!
 SOULS_SET_VERSION = true
 SOULS_FORCE_VERSION = nil
 
@@ -172,12 +172,10 @@ local function add_scene(table)
 	local content = ModTextFileGetContent(biome_path)
 	local string = "<mBufferedPixelScenes>"
 	local worldsize = ModTextFileGetContent("data/compatibilitydata/worldsize.txt") or 35840
-    local parity_on = ModIsEnabled("parallel_parity")
+    --local parity_on = ModIsEnabled("parallel_parity")
 	for i = 1, #table do
 		string = string .. [[<PixelScene pos_x="]] .. table[i][1] .. [[" pos_y="]] .. table[i][2] .. [[" just_load_an_entity="]] .. table[i][3] .. [["/>]]
-		if table[i][4] and not parity_on then
-			-- make things show up in first 2 parallel worlds
-			-- hopefully this won't cause too much lag when starting a run
+		if table[i][4] --[[and not parity_on]] then
 			string = string .. [[<PixelScene pos_x="]] .. table[i][1] + worldsize .. [[" pos_y="]] .. table[i][2] .. [[" just_load_an_entity="]] .. table[i][3] .. [["/>]]
 			string = string .. [[<PixelScene pos_x="]] .. table[i][1] - worldsize .. [[" pos_y="]] .. table[i][2] .. [[" just_load_an_entity="]] .. table[i][3] .. [["/>]]
 			string = string .. [[<PixelScene pos_x="]] .. table[i][1] + worldsize * 2 .. [[" pos_y="]] .. table[i][2] .. [[" just_load_an_entity="]] .. table[i][3] .. [["/>]]
@@ -201,11 +199,7 @@ local possible_scenes = {
         scene = {-1144, -455, "mods/souls/files/biome/soulplace/sign.xml", false},
         func = function() return ModSettingGet("souls.enable_soulplace") end,
     },
-    --[[{ -- this is the old one
-        scene = {-270, 18100, "mods/souls/files/biome/amphitheatre/amphitheatre.xml", false},
-        func = function() return ModSettingGet("souls.enable_amphitheatre") end,
-    },]]
-    { -- this is the new one
+    {
         scene = {-270, 18100, "mods/souls/files/biome/theatre/theatre.xml", false},
         func = function() return ModSettingGet("souls.enable_amphitheatre") end,
     },

@@ -353,7 +353,7 @@ mod_settings = {
         id = "version",
         ui_name = "Version",
         ui_description = "Version",
-        value_default = 6.00,
+        value_default = 6.04,
         hidden = true,
     },
     {
